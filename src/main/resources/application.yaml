@@ -1,0 +1,47 @@
+# 비밀값은 모두 환경변수로 주입한다 (이 파일에는 비밀값 없음).
+# 로컬: bash ~/Desktop/gb/trycatch-ai/run-spring-local.sh / 서버: docker compose env_file
+server:
+  port: ${PORT:10000}
+  servlet:
+    session:
+      tracking-modes: cookie
+      timeout: 30m
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # TiDB Cloud Starter (MySQL 호환, TLS 필수)
+    url: jdbc:mysql://${TIDB_HOST}:${TIDB_PORT:4000}/${TIDB_DB:trycatch}?sslMode=VERIFY_IDENTITY&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Seoul
+    username: ${TIDB_USER}
+    password: ${TIDB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      max-lifetime: 240000   # 서버리스 TiDB가 유휴 연결을 끊기 전에 교체
+  servlet:
+    multipart:
+      enabled: true
+      file-size-threshold: 10MB
+      max-file-size: 5MB
+      max-request-size: 15MB
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.app.trycatch.domain; com.app.trycatch.dto;
+  type-handlers-package: com.app.trycatch.mybatis.handler
+
+message:
+  api-key: ${SOLAPI_API_KEY:}
+  api-secret-key: ${SOLAPI_API_SECRET:}

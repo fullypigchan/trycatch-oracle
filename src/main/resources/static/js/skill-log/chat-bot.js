@@ -13,23 +13,56 @@ toggle.addEventListener("click", (e) => {
     }
 });
 
-// 메시지 전송 함수
-function sendMessage(text) {
-    if (!text.trim()) return;
+// 대화 기록(최근 10개)을 서버에 함께 보내 후속 질문("그거 마감 언제야?")도 이해하게 한다
+const chatHistory = [];
+let sending = false;
 
-    addMessage(text, "user");
+const escapeHtml = (str) => String(str ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+// 메시지 전송 함수: Spring /api/ai/chat → AI 서버(RAG: TiDB 벡터 검색 + Claude)
+async function sendMessage(text) {
+    const question = text.trim();
+    if (!question || sending) return;
+    sending = true;
+    sendBtn.disabled = true;
+
+    addMessage(escapeHtml(question), "user");
     chatInput.value = "";
-
     showTyping();
 
-    setTimeout(
-        () => {
-            hideTyping();
-            const response = getBotResponse(text);
-            addMessage(response, "bot");
-        },
-        1000 + Math.random() * 1000,
-    );
+    let reply = "지금은 상담봇이 응답할 수 없어요. 잠시 후 다시 시도해 주세요.";
+    let sources = [];
+    try {
+        const res = await fetch("/api/ai/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question, history: chatHistory.slice(-10) }),
+        });
+        const data = await res.json().catch(() => null);
+        if (data && data.answer) {
+            reply = data.answer;
+            sources = data.sources || [];
+            if (res.ok) {
+                chatHistory.push({ role: "user", content: question }, { role: "assistant", content: reply });
+            }
+        }
+    } catch (e) {
+        // 네트워크 오류 → 기본 안내 문구
+    } finally {
+        hideTyping();
+        sending = false;
+        sendBtn.disabled = false;
+    }
+
+    // AI 답변도 사용자 입력처럼 이스케이프 후 줄바꿈만 허용(XSS 방지)
+    let html = escapeHtml(reply).replace(/\n/g, "<br>");
+    if (sources.length > 0) {
+        html += '<div class="chatbot-sources">' + sources.map((s) =>
+            `<a href="/experience/program/${Number(s.program_id)}" target="_blank">📌 ${escapeHtml(s.title)} · ${escapeHtml(s.company)}</a>`
+        ).join("") + "</div>";
+    }
+    addMessage(html, "bot");
 }
 
 // 메시지 추가 함수
@@ -84,42 +117,14 @@ function hideTyping() {
     if (typing) typing.remove();
 }
 
-// 봇 응답 생성
-function getBotResponse(userMessage) {
-    const lowerMsg = userMessage.toLowerCase();
-
-    // 서버할때는 이부분 api호출로 대채하면됨.
-    if (lowerMsg.includes("체험") && lowerMsg.includes("신청")) {
-        return '체험 신청은 다음 단계로 진행됩니다:<br><br>1. 원하는 체험 공고를 선택하세요<br>2. "신청하기" 버튼을 클릭하세요<br>3. 자기소개서를 작성해 주세요<br>4. 제출 후 결과를 기다려주세요!<br><br>더 궁금한 점이 있으시면 말씀해주세요 😊';
-    } else if (lowerMsg.includes("자기소개서") || lowerMsg.includes("자소서")) {
-        return '자기소개서 작성 팁을 알려드릴게요!<br><br>✅ 구체적인 경험을 작성하세요<br>✅ 지원 동기를 명확히 하세요<br>✅ 본인만의 강점을 어필하세요<br>✅ 맞춤법 검사를 꼭 하세요<br><br>블로그 메뉴의 "자소서 꿀팁"에서 더 많은 정보를 확인해보세요!';
-    } else if (
-        lowerMsg.includes("인기") ||
-        lowerMsg.includes("기업") ||
-        lowerMsg.includes("추천")
-    ) {
-        return '현재 인기 있는 체험 기업들입니다:<br><br>🏢 쿠팡 - 개발자 체험<br>🏢 네이버 - 기획자 체험<br>🏢 카카오 - 디자이너 체험<br><br>"체험 정보" 메뉴에서 더 많은 공고를 확인해보세요!';
-    } else if (
-        lowerMsg.includes("안녕") ||
-        lowerMsg.includes("하이") ||
-        lowerMsg.includes("hello")
-    ) {
-        return "안녕하세요! 반갑습니다 😊<br>TRY-CATCH에서 도움이 필요하신 게 있으신가요?";
-    } else if (lowerMsg.includes("감사") || lowerMsg.includes("고맙습니다")) {
-        return "도움이 되었다니 기쁩니다! 😄<br>다른 궁금한 점이 있으시면 언제든 물어봐주세요!";
-    } else {
-        return "말씀해주신 내용을 확인했습니다.<br><br>더 자세한 도움이 필요하시면 고객센터(1234-5678)로 연락해주시거나, 아래 주제에 대해 물어봐주세요:<br><br>• 체험 신청 방법<br>• 자기소개서 작성 팁<br>• 인기 기업 추천";
-    }
-}
-
 // 전송 버튼 클릭
 sendBtn.addEventListener("click", (e) => {
     sendMessage(chatInput.value);
 });
 
 // Enter 키 전송
-chatInput.addEventListener("keypress", (e) => {
-    if (e.key === "Enter") {
+chatInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.isComposing) {
         sendMessage(chatInput.value);
     }
 });

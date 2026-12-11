@@ -25,7 +25,8 @@ bin/
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
-/src/main/resources/application.yaml
+# application.yaml은 비밀값 없이 환경변수만 참조하므로 커밋한다
+.omc/
 
 ### NetBeans ###
 /nbproject/private/

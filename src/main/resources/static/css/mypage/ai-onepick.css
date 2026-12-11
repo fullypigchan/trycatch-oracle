@@ -1,0 +1,15 @@
+/* 마이페이지 AI 맞춤 추천 카드 */
+.ai-onepick { margin: 12px 0 16px; }
+.ai-onepick[hidden] { display: none; }
+.ai-onepick-summary { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 14px; color: #444; }
+.ai-badge { flex-shrink: 0; padding: 2px 8px; border-radius: 10px; background: #e8f5e9; color: #008f52; font-size: 12px; font-weight: 700; }
+.ai-onepick-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ai-onepick-item a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px; border: 1px solid #d7eedf; border-radius: 10px; background: #fff; color: inherit; text-decoration: none; box-sizing: border-box; transition: border-color .15s, box-shadow .15s; }
+.ai-onepick-item a:hover { border-color: #008f52; box-shadow: 0 2px 8px rgba(0, 143, 82, .12); }
+.ai-onepick-company { font-size: 13px; color: #777; }
+.ai-onepick-title { font-size: 15px; line-height: 1.4; color: #222; }
+.ai-onepick-reason { font-size: 13px; line-height: 1.5; color: #008f52; }
+.ai-onepick-deadline { margin-top: auto; font-size: 12px; color: #999; }
+
+/* AI 카드가 보이면 기존 슬라이더 화살표를 슬라이더(아래 줄) 높이에 맞춤 */
+.topContent_onepick:has(.ai-onepick:not([hidden])) .celebrate-btn { top: auto; bottom: 80px; }

@@ -323,3 +323,7 @@
     color: #fff;
 }
 
+
+/* AI 상담봇 근거 공고 링크 */
+.chatbot-sources { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.chatbot-sources a { color: #008f52; font-size: 12px; text-decoration: underline; word-break: keep-all; }

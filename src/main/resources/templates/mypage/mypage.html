@@ -6,7 +6,8 @@
         <title>mypage</title>
         <link rel="stylesheet" href="/css/qna/header.css">
         <link rel="stylesheet" href="/css/mypage/mypagea.css" />
-    </head>
+        <link rel="stylesheet" href="/css/mypage/ai-onepick.css" />
+</head>
     <body class="mtuHome">
     <header th:replace="~{qna/header.html::header}"></header>
         <div id="wrap">
@@ -57,7 +58,7 @@
                                     "
                                 >
                                     <div class="profile-img">
-                                        <p class="img"><img th:src="${profile.memberProfileImageUrl != null ? profile.memberProfileImageUrl : '/image/default_photo.png'}" src="/image/default_photo.png" alt="" /></p>
+                                        <p class="img"><img th:src="${profile.memberProfileImageUrl != null ? profile.memberProfileImageUrl : '/images/default_photo.png'}" src="/images/default_photo.png" alt="" /></p>
                                     </div>
                                 </div>
                                 <button
@@ -157,6 +158,11 @@
                                 >
                             </div>
                             <h2 class="top_hd_2">딱! 맞는 원픽 공고</h2>
+                        </div>
+                        <!-- AI 맞춤 추천: /api/ai/recommend 결과가 있을 때만 표시 (js/mypage/main/ai-onepick.js) -->
+                        <div class="ai-onepick" id="aiOnepick" hidden>
+                            <p class="ai-onepick-summary"><span class="ai-badge">AI 추천</span><span id="aiOnepickSummary"></span></p>
+                            <ul class="ai-onepick-list" id="aiOnepickList"></ul>
                         </div>
 
                         <div
@@ -717,6 +723,8 @@
         <script src="/js/mypage/main/layout.js"></script>
         <script src="/js/mypage/main/event.js"></script>
         <script src="/js/qna/header-event.js"></script>
+        <script src="/js/mypage/main/ai-onepick.js" defer></script>
+        <div th:replace="~{chat-bot/chat-bot :: chatbot}"></div>
     </body>
 </html>
 

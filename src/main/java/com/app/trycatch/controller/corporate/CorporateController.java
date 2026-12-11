@@ -6,6 +6,7 @@ import com.app.trycatch.dto.member.AddressDTO;
 import com.app.trycatch.dto.member.CorpMemberDTO;
 import com.app.trycatch.dto.member.IndividualMemberDTO;
 import com.app.trycatch.dto.member.MemberDTO;
+import com.app.trycatch.service.ai.AiClient;
 import com.app.trycatch.service.corporate.CorporateService;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +30,7 @@ public class CorporateController {
 
     private final HttpSession session;
     private final CorporateService corporateService;
+    private final AiClient aiClient;
 
     private static final String LOGIN_REDIRECT = "redirect:/main/log-in";
     private static final String MAIN_REDIRECT = "redirect:/qna/list";
@@ -216,6 +218,7 @@ public class CorporateController {
         dto.setExperienceProgramStatus(ExperienceProgramStatus.RECRUITING);
         log.info("프로그램 등록 DTO: {}", dto);
         corporateService.createProgram(dto, files != null ? files : new ArrayList<>(), addressDTO);
+        aiClient.reindexProgramAsync(dto.getId()); // AI 상담봇·추천용 벡터 색인 갱신
         return "redirect:/corporate/program-management";
     }
 
@@ -244,6 +247,7 @@ public class CorporateController {
         dto.setCorpId(corpId);
         log.info("프로그램 수정 DTO: {}", dto);
         corporateService.updateProgram(dto, files != null ? files : new ArrayList<>(), deleteFileIds, addressDTO);
+        aiClient.reindexProgramAsync(dto.getId());
         return "redirect:/corporate/program-management";
     }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="../../static/css/skill-log/chat-bot.css">
 </head>
 <body>
+<!-- 다른 페이지에서 th:replace="~{chat-bot/chat-bot :: chatbot}" 로 포함 -->
+<div th:fragment="chatbot">
+    <link rel="stylesheet" href="/css/skill-log/chat-bot.css">
     <button
             class="chatbot-toggle"
             id="chatbotToggle"
@@ -145,7 +148,7 @@
                 </div>
                 <div class="chatbot-header-info">
                     <h3 class="chatbot-header-title">TRY-CATCH 도우미</h3>
-                    <span class="chatbot-header-status">온라인</span>
+                    <span class="chatbot-header-status">AI 공고 상담</span>
                 </div>
             </div>
 
@@ -255,8 +258,8 @@
                             안녕하세요! 👋<br />
                             TRY-CATCH 도우미입니다.<br />
                             무엇을 도와드릴까요?<br />
-                            궁금하신 내용을 키워드로<br />
-                            적어주세요! ex) 자기소개서, 체험 신청
+                            체험 공고에 대해 편하게 물어보세요.<br />
+                            ex) 서울에서 하는 백엔드 체험 있어?
                         </div>
                     </div>
                 </div>
@@ -287,6 +290,7 @@
                 </button>
             </div>
         </div>
+    <script src="/js/skill-log/chat-bot.js" defer></script>
+</div>
 </body>
-<script src="/js/skill-log/chat-bot.js"></script>
 </html>
