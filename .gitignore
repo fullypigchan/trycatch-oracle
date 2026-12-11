@@ -37,3 +37,7 @@ out/
 
 ### VS Code ###
 .vscode/
+deploy/server.vars
+deploy/*.env*
+ai-server/.venv/
+__pycache__/

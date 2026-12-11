@@ -1,0 +1,6 @@
+# 도메인만 지정하면 Caddy가 Let's Encrypt 인증서를 자동 발급·갱신한다.
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy app:10000
+	# AI 서버는 외부에 노출하지 않음(Spring 경유만 허용)
+}

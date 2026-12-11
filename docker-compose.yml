@@ -1,0 +1,31 @@
+# Oracle Cloud A1 서버 한 대에서 실행: Caddy(HTTPS) → Spring(:10000) → AI(:8100)
+# DB는 TiDB Cloud(외부, TLS). 비밀값은 서버의 deploy/server.vars 에만 둔다(레포에 없음).
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: deploy/server.vars
+    environment:
+      AI_BASE_URL: http://ai:8100
+    depends_on: [ai]
+    expose: ["10000"]
+
+  ai:
+    build: ./ai-server
+    restart: unless-stopped
+    env_file: deploy/server.vars
+    expose: ["8100"]          # 외부에 열지 않음: Spring만 내부 네트워크로 호출
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data       # Let's Encrypt 인증서 보관
+    depends_on: [app]
+
+volumes:
+  caddy_data:

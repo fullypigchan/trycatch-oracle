@@ -1,0 +1,17 @@
+# 서버에서 deploy/server.vars 로 복사해 값을 채운다 (server.vars 는 .gitignore 대상)
+TIDB_HOST=
+TIDB_PORT=4000
+TIDB_USER=
+TIDB_PASSWORD=
+TIDB_DB=trycatch
+# Ubuntu 컨테이너의 CA 번들 (AI 서버 TLS 검증용)
+TIDB_CA=/etc/ssl/certs/ca-certificates.crt
+
+ANTHROPIC_API_KEY=
+OPENAI_API_KEY=
+INTERNAL_AI_TOKEN=
+
+MAIL_USERNAME=
+MAIL_PASSWORD=
+SOLAPI_API_KEY=
+SOLAPI_API_SECRET=
