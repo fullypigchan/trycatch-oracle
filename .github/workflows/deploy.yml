@@ -1,0 +1,42 @@
+# master에 push → Oracle 서버에 SSH 접속 → 최신 코드로 docker compose 재빌드·재기동
+# 필요한 레포 시크릿: OCI_HOST(서버 공인 IP), OCI_SSH_KEY(배포용 개인키), DOMAIN(HTTPS 도메인)
+# 비밀값(server.vars)은 서버에만 있고 이 워크플로우는 건드리지 않는다.
+name: deploy
+
+on:
+  push:
+    branches: [master]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}   # 서버 준비 전에는 실행하지 않음
+    steps:
+      - name: SSH 배포
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.OCI_HOST }}
+          username: ubuntu
+          key: ${{ secrets.OCI_SSH_KEY }}
+          command_timeout: 30m
+          script: |
+            set -e
+            cd ~/trycatch-oracle
+            git fetch --quiet origin master
+            git reset --hard origin/master
+            DOMAIN=${{ secrets.DOMAIN }} docker compose up -d --build --remove-orphans
+            docker image prune -f > /dev/null
+            # 기동 확인: Spring이 응답할 때까지 최대 3분 대기
+            for i in $(seq 1 36); do
+              code=$(docker compose exec -T app curl -s -o /dev/null -w '%{http_code}' http://localhost:10000/main/log-in || true)
+              [ "$code" = "200" ] && echo "app OK" && exit 0
+              sleep 5
+            done
+            docker compose logs --tail=80 app
+            exit 1
