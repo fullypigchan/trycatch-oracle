@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>채용 프로그램 목록 - TRY-CATCH</title>
+    <link rel="stylesheet" href="/css/qna/header.css"/>
+    <link rel="stylesheet" href="/css/qna/footer.css"/>
+    <style>
+        body { font-family: 'Apple SD Gothic Neo', '맑은 고딕', sans-serif; background: #f7f8fa; margin: 0; }
+        .pl-wrap { max-width: 1000px; margin: 40px auto; padding: 0 16px 60px; }
+        .pl-heading { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 24px; }
+        .pl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+        @media (max-width: 600px) { .pl-grid { grid-template-columns: 1fr; } .pl-wrap { margin: 0; } }
+        .pl-card { background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.08); padding: 20px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px; transition: box-shadow .15s; }
+        .pl-card:hover { box-shadow: 0 3px 10px rgba(0,0,0,.14); }
+        .pl-company { font-size: 12px; color: #888; }
+        .pl-title { font-size: 15px; font-weight: 700; color: #1a1a1a; line-height: 1.4; }
+        .pl-job { font-size: 13px; color: #555; }
+        .pl-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+        .pl-deadline { font-size: 12px; color: #888; }
+        .pl-badge { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+        .pl-badge.recruiting { background: #e8f5e9; color: #2e7d32; }
+        .pl-badge.closed    { background: #fce4ec; color: #c62828; }
+        .pl-badge.draft     { background: #e3f2fd; color: #1565c0; }
+        .pl-badge.cancelled { background: #f3e5f5; color: #6a1b9a; }
+        .pl-empty { text-align: center; color: #888; padding: 60px 0; font-size: 15px; }
+    </style>
+</head>
+<body>
+<header th:replace="~{qna/header.html::header}"></header>
+
+<div class="pl-wrap">
+    <h1 class="pl-heading">채용 체험 프로그램</h1>
+
+    <div class="pl-grid" th:if="${programs != null and !programs.isEmpty()}">
+        <a th:each="p : ${programs}"
+           th:href="@{/experience/program/{id}(id=${p.id})}"
+           class="pl-card">
+            <div class="pl-company" th:text="${p.corpCompanyName}">회사명</div>
+            <div class="pl-title" th:text="${p.experienceProgramTitle}">프로그램 제목</div>
+            <div class="pl-job" th:if="${p.experienceProgramJob != null and p.experienceProgramJob != ''}"
+                 th:text="${p.experienceProgramJob}">직무</div>
+            <div class="pl-footer">
+                <span class="pl-deadline"
+                      th:if="${p.experienceProgramDeadline != null}"
+                      th:text="'마감 ' + ${p.experienceProgramDeadline}"></span>
+                <span th:with="st=${p.experienceProgramStatus}"
+                      th:class="${st != null and st.name() == 'RECRUITING'} ? 'pl-badge recruiting'
+                               : (${st != null and st.name() == 'DRAFT'} ? 'pl-badge draft'
+                               : (${st != null and st.name() == 'CANCELLED'} ? 'pl-badge cancelled'
+                               : 'pl-badge closed'))"
+                      th:text="${st != null and st.name() == 'RECRUITING'} ? '모집중'
+                              : (${st != null and st.name() == 'DRAFT'} ? '모집예정'
+                              : (${st != null and st.name() == 'CANCELLED'} ? '진행종료'
+                              : '마감'))">모집중</span>
+            </div>
+        </a>
+    </div>
+
+    <div class="pl-empty" th:if="${programs == null or programs.isEmpty()}">
+        현재 모집 중인 프로그램이 없습니다.
+    </div>
+</div>
+
+<footer th:replace="~{qna/footer.html::footer}"></footer>
+</body>
+</html>

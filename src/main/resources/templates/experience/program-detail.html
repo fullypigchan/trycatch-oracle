@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${program.experienceProgramTitle} + ' - TRY-CATCH'">프로그램 상세 - TRY-CATCH</title>
+    <link rel="stylesheet" href="/css/qna/header.css"/>
+    <link rel="stylesheet" href="/css/qna/footer.css"/>
+    <style>
+        body { font-family: 'Apple SD Gothic Neo', '맑은 고딕', sans-serif; background: #f7f8fa; margin: 0; }
+        .pd-wrap { max-width: 860px; margin: 40px auto; background: #fff; border-radius: 8px; box-shadow: 0 1px 6px rgba(0,0,0,.08); padding: 36px 40px 48px; }
+        @media (max-width: 600px) { .pd-wrap { margin: 0; padding: 20px 16px 32px; border-radius: 0; } }
+        .pd-back { display: inline-block; color: #666; font-size: 13px; text-decoration: none; margin-bottom: 20px; }
+        .pd-back:hover { color: #333; }
+        .pd-company { font-size: 13px; color: #888; margin-bottom: 6px; }
+        .pd-title { font-size: 24px; font-weight: 700; color: #1a1a1a; margin: 0 0 20px; line-height: 1.4; }
+        .pd-status { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+        .pd-status.recruiting { background: #e8f5e9; color: #2e7d32; }
+        .pd-status.closed { background: #fce4ec; color: #c62828; }
+        .pd-status.upcoming { background: #e3f2fd; color: #1565c0; }
+        .pd-meta { border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 18px 0; margin: 20px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+        @media (max-width: 480px) { .pd-meta { grid-template-columns: 1fr; } }
+        .pd-meta-item { font-size: 14px; color: #444; }
+        .pd-meta-label { font-size: 12px; color: #888; display: block; margin-bottom: 2px; }
+        .pd-section-title { font-size: 15px; font-weight: 700; color: #333; margin: 28px 0 10px; }
+        .pd-description { font-size: 14px; color: #444; line-height: 1.8; }
+        .pd-description img { max-width: 100%; height: auto; }
+        .pd-apply-wrap { margin-top: 36px; text-align: center; }
+        .pd-apply-btn { background: #1259aa; color: #fff; border: none; padding: 14px 48px; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; }
+        .pd-apply-btn:hover { background: #0d4a8f; }
+        .pd-apply-btn:disabled { background: #aaa; cursor: not-allowed; }
+        .pd-msg { margin-top: 12px; font-size: 14px; color: #555; min-height: 20px; }
+        .pd-msg.success { color: #2e7d32; }
+        .pd-msg.error { color: #c62828; }
+    </style>
+</head>
+<body>
+<header th:replace="~{qna/header.html::header}"></header>
+
+<div class="pd-wrap">
+    <a href="/qna/list" class="pd-back">&larr; 목록으로</a>
+
+    <div class="pd-company" th:text="${program.corpCompanyName}">회사명</div>
+    <h1 class="pd-title" th:text="${program.experienceProgramTitle}">프로그램 제목</h1>
+
+    <span th:with="st=${program.experienceProgramStatus}"
+          th:class="${st != null and st.name() == 'RECRUITING'} ? 'pd-status recruiting'
+                   : (${st != null and st.name() == 'DRAFT'} ? 'pd-status upcoming' : 'pd-status closed')"
+          th:text="${st != null and st.name() == 'RECRUITING'} ? '모집중'
+                  : (${st != null and st.name() == 'DRAFT'} ? '모집예정'
+                  : (${st != null and st.name() == 'CANCELLED'} ? '진행종료' : '마감'))">모집중</span>
+
+    <div class="pd-meta">
+        <div class="pd-meta-item">
+            <span class="pd-meta-label">직무</span>
+            <span th:text="${program.experienceProgramJob} ?: '-'">직무</span>
+        </div>
+        <div class="pd-meta-item">
+            <span class="pd-meta-label">모집 인원</span>
+            <span th:text="${program.experienceProgramRecruitmentCount} + '명'">0명</span>
+        </div>
+        <div class="pd-meta-item">
+            <span class="pd-meta-label">모집 마감일</span>
+            <span th:text="${program.experienceProgramDeadline} ?: '-'">날짜</span>
+        </div>
+        <div class="pd-meta-item">
+            <span class="pd-meta-label">수준</span>
+            <span th:text="${program.experienceProgramLevel} ?: '-'">수준</span>
+        </div>
+        <div class="pd-meta-item" th:if="${program.experienceProgramWorkDays != null and !program.experienceProgramWorkDays.isEmpty()}">
+            <span class="pd-meta-label">근무일</span>
+            <span th:text="${program.experienceProgramWorkDays}">근무일</span>
+        </div>
+        <div class="pd-meta-item" th:if="${program.experienceProgramWorkHours != null and !program.experienceProgramWorkHours.isEmpty()}">
+            <span class="pd-meta-label">근무시간</span>
+            <span th:text="${program.experienceProgramWorkHours}">근무시간</span>
+        </div>
+        <div class="pd-meta-item" th:if="${address != null and address.addressAddress != null}">
+            <span class="pd-meta-label">근무 지역</span>
+            <span th:text="${address.addressAddress} + (${address.addressDetail != null and !address.addressDetail.isEmpty()} ? ' ' + ${address.addressDetail} : '')">주소</span>
+        </div>
+    </div>
+
+    <div th:if="${program.experienceProgramDescription != null and !program.experienceProgramDescription.isEmpty()}">
+        <div class="pd-section-title">프로그램 소개</div>
+        <div class="pd-description" th:utext="${program.experienceProgramDescription}">설명</div>
+    </div>
+
+    <div class="pd-apply-wrap">
+        <button class="pd-apply-btn" id="applyBtn"
+                th:attr="data-id=${program.id}">지원하기</button>
+        <div class="pd-msg" id="applyMsg"></div>
+    </div>
+</div>
+
+<footer th:replace="~{qna/footer.html::footer}"></footer>
+
+<script>
+    document.getElementById('applyBtn').addEventListener('click', function () {
+        var btn = this;
+        var programId = btn.getAttribute('data-id');
+        var msgEl = document.getElementById('applyMsg');
+        btn.disabled = true;
+        fetch('/api/apply', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'experienceProgramId=' + encodeURIComponent(programId)
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+            if (data.success) {
+                msgEl.textContent = '지원이 완료되었습니다.';
+                msgEl.className = 'pd-msg success';
+                btn.disabled = true;
+            } else {
+                msgEl.textContent = data.message || '지원에 실패했습니다.';
+                msgEl.className = 'pd-msg error';
+                btn.disabled = false;
+            }
+        })
+        .catch(function () {
+            msgEl.textContent = '오류가 발생했습니다. 다시 시도해 주세요.';
+            msgEl.className = 'pd-msg error';
+            btn.disabled = false;
+        });
+    });
+</script>
+</body>
+</html>

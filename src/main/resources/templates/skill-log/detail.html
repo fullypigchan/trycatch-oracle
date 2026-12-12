@@ -218,7 +218,7 @@
                     <!-- 로그인시 프로필 -->
                     <th:block th:if="${session.member != null}">
                         <div class="myInfoSec" th:object="${aside}">
-                            <a href="/User/Qstn/MainProfile" class="myInfo">
+                            <a href="/mypage/mypage" class="myInfo">
                                 <span class="proThumb"
                                 ><img
                                         onerror="
@@ -385,7 +385,7 @@
                                 <div class="cont">
                                     <th:block th:if="${skillLog.experienceProgramId != null}">
                                         <div class="experience-program">
-                                            <a th:href="@{/Recruit/GI_Read/${gno}}" target="_blank" class="attach-box">
+                                            <a th:href="@{/experience/program/{id}(id=${skillLog.experienceProgramId})}" target="_blank" class="attach-box">
                                             <span class="thumb-img-area">
                                                 <img th:src="@{/api/files/display(filePath=*{experienceProgramFilePath}, fileName=*{experienceProgramFileName})}"
                                                      onerror="this.src='//img.jobkorea.co.kr/Images/Logo/200/l/o/logo_none_200.png'">
@@ -407,7 +407,7 @@
                                 <div class="btmArea">
                                     <div class="infoBx">
                                         <a
-                                            href="/User/Qstn/MainProfile?Target=34884436"
+                                            href="#"
                                             class="my-profile"
                                             target="_blank"
                                         >
@@ -824,7 +824,7 @@
                                         >
                                             <div class="infoBx">
                                                 <a
-                                                    href="/User/Qstn/MainProfile?Target=29448138"
+                                                    href="#"
                                                     class="my-profile"
                                                     target="_blank"
                                                 >
@@ -1120,7 +1120,7 @@
                                                                     >댓글</i
                                                                 >
                                                                 <a
-                                                                    href="/User/Qstn/MainProfile?Target=50176432"
+                                                                    href="#"
                                                                     class="my-profile"
                                                                     target="_blank"
                                                                 >
@@ -1396,7 +1396,7 @@
                                                                     >댓글</i
                                                                 >
                                                                 <a
-                                                                    href="/User/Qstn/MainProfile?Target=0"
+                                                                    href="#"
                                                                     class="my-profile"
                                                                     target="_blank"
                                                                 >
@@ -2337,7 +2337,7 @@
                                     >
                                         <div class="infoBx">
                                             <a
-                                                href="/User/Qstn/MainProfile?Target=11813294"
+                                                href="#"
                                                 class="my-profile"
                                                 target="_blank"
                                             >
@@ -2677,7 +2677,7 @@
                                         >
                                             <div class="infoBx">
                                                 <a
-                                                    href="/User/Qstn/MainProfile?Target=11813294"
+                                                    href="#"
                                                     class="my-profile"
                                                     target="_blank"
                                                 >
@@ -3193,7 +3193,7 @@
                                         >
                                             <div class="infoBx">
                                                 <a
-                                                    href="/User/Qstn/MainProfile?Target=25197149"
+                                                    href="#"
                                                     class="my-profile"
                                                     target="_blank"
                                                 >

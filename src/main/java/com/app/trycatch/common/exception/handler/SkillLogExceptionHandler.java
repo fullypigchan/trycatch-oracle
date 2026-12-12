@@ -25,6 +25,12 @@ public class SkillLogExceptionHandler {
         return new RedirectView("/skill-log/list");
     }
 
+    // 로그인하지 않은 상태로 대시보드 등에 들어오면 500 대신 로그인 화면으로
+    @ExceptionHandler(LoginFailException.class)
+    protected RedirectView loginRequired(LoginFailException loginFailException) {
+        return new RedirectView("/main/log-in?re_url=" + request.getRequestURI());
+    }
+
     @ExceptionHandler(FileNotFoundException.class)
     protected RedirectView fileNotFound(FileNotFoundException fileNotFoundException) {
         fileNotFoundException.printStackTrace();

@@ -76,7 +76,7 @@
                     <!-- 로그인시 프로필 -->
                     <th:block th:if="${session.member != null}">
                         <div class="myInfoSec" th:object="${aside}">
-                            <a href="/User/Qstn/MainProfile" class="myInfo">
+                            <a href="/mypage/mypage" class="myInfo">
                                 <span class="proThumb"
                                 ><img
                                         th:src="${aside.memberProfileImageUrl != null ? aside.memberProfileImageUrl : '/images/default_image.png'}"

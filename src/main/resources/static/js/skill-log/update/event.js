@@ -507,7 +507,7 @@ attachRecruitBtn.addEventListener("click", (e) => {
     itemDiv.setAttribute("data-gno", gno);
 
     itemDiv.innerHTML += `
-        <a href="/Recruit/GI_Read/${gno}" target="_blank" class="attach-box">
+        <a href="/experience/program/${gno}" target="_blank" class="attach-box">
             <span class="thumb-img-area">
                 <img src="${thumbnail}" alt="${cname}" 
                      onerror="this.src='//img.jobkorea.co.kr/Images/Logo/200/l/o/logo_none_200.png'">

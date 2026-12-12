@@ -62,4 +62,9 @@ public class ExperienceProgramDAO {
     public List<ExperienceProgramDTO> findByCorpId(Long corpId, Criteria criteria, String status, String keyword, String sort) {
         return experienceProgramMapper.selectByCorpId(corpId, criteria, status, keyword, sort);
     }
+
+//    공개 목록 (최신순, 최대 30건)
+    public List<ExperienceProgramDTO> findPublicList() {
+        return experienceProgramMapper.selectPublicList();
+    }
 }

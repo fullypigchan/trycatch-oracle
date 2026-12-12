@@ -46,7 +46,7 @@
                     </div>
                     <!-- 로그인시 프로필 -->
                     <div class="myInfoSec" th:object="${aside}">
-                        <a href="/User/Qstn/MainProfile" class="myInfo">
+                        <a href="/mypage/mypage" class="myInfo">
                             <span class="proThumb"
                                 ><img
                                     onerror="
@@ -387,7 +387,7 @@
 <!--                                                공고-->
                                                 <div class="attach-wrap" th:if="*{experienceProgramId != null}">
                                                     <div class="attach-wrap attach-experience-program" th:data-gno="*{experienceProgramId}">
-                                                        <a href="/Recruit/GI_Read/48389550" target="_blank" class="attach-box">
+                                                        <a th:href="@{/experience/program/{id}(id=*{experienceProgramId})}" target="_blank" class="attach-box">
                                                             <span class="thumb-img-area">
                                                                 <img th:src="@{/api/files/display(filePath=*{experienceProgramFilePath}, fileName=*{experienceProgramFileName})}"
                                                                      th:alt="*{corpCompanyName}" onerror="this.src='//img.jobkorea.co.kr/Images/Logo/200/l/o/logo_none_200.png'">

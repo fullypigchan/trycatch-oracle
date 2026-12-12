@@ -153,6 +153,22 @@
           AND corp_id = #{corpId}
     </update>
 
+    <!-- 공개 목록: 모집중 우선, 최신순, 최대 30건 -->
+    <select id="selectPublicList" resultType="ExperienceProgramDTO">
+        SELECT ep.id, ep.experience_program_title, ep.experience_program_job,
+               ep.experience_program_deadline, ep.experience_program_status,
+               ep.experience_program_recruitment_count, ep.created_datetime,
+               ep.corp_id, co.corp_company_name
+        FROM tbl_experience_program ep
+        JOIN tbl_corp co ON ep.corp_id = co.id
+        WHERE ep.experience_program_status IN ('recruiting', 'closed')
+        ORDER BY
+            (ep.experience_program_status = 'recruiting') DESC,
+            ep.experience_program_deadline ASC,
+            ep.created_datetime DESC
+        LIMIT 30
+    </select>
+
     <!-- 마감일 조회 (스케줄러용) -->
     <select id="selectByDeadline" resultType="ExperienceProgramDTO">
         select id, corp_id, experience_program_title, experience_program_deadline

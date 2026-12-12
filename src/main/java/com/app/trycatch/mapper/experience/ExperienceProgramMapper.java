@@ -43,6 +43,9 @@ public interface ExperienceProgramMapper {
                                               @Param("status") String status, @Param("keyword") String keyword,
                                               @Param("sort") String sort);
 
+//    공개 목록 (최신순, 최대 30건)
+    List<ExperienceProgramDTO> selectPublicList();
+
 //    마감일 조회 (스케줄러용)
     List<ExperienceProgramDTO> selectByDeadline(@Param("deadline") String deadline);
 

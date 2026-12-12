@@ -139,7 +139,7 @@
                                             th:data-swiper-slide-index="${stat.index}"
                                         >
                                             <a
-                                                th:href="@{/experience/detail(id=${program.experienceProgramId})}"
+                                                th:href="@{/experience/program/{id}(id=${program.experienceProgramId})}"
                                                 class="listCell devRecommend devJobPosting"
                                                 th:data-id="${program.experienceProgramId}"
                                             >

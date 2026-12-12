@@ -22,7 +22,7 @@ const commentLayout = (() => {
                 <div class="cont${comment.id} contSec devContSection ${condition && "myCmt"}" style="display: block">
 <!--                    프로필 -->
                     <div class="infoBx">
-                        <a href="/User/Qstn/MainProfile?Target=29448138" class="my-profile" target="_blank">
+                        <a href="#" class="my-profile" target="_blank">
                             <span class="proThumb">
                                 <img src="https://cdn-assets.jobkorea.co.kr/images/jk-pc/m/ver_2/user/qna/profile_thumb/random_5.jpg" alt="프로필 이미지">
                             </span>
@@ -263,7 +263,7 @@ const commentLayout = (() => {
                 <div class="devComtSection">
                     <div class="infoBx">
                         <i class="icoCmt qnaSpB">댓글</i>
-                        <a href="/User/Qstn/MainProfile?Target=50176432" class="my-profile" target="_blank">
+                        <a href="#" class="my-profile" target="_blank">
                             <span class="proThumb">
                                 <img src="https://cdn-assets.jobkorea.co.kr/images/jk-pc/m/ver_2/user/qna/profile_thumb/random_13.jpg" alt="프로필 이미지" 
                                     onerror="this.src = 'https://cdn-assets.jobkorea.co.kr/images/jk-pc/m/ver_2/user/qna/profile_thumb/random_default.jpg'"
