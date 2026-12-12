@@ -1,7 +1,12 @@
 # 🎯 TRY-CATCH — Oracle Cloud 배포본 + AI(RAG)
 
 체험 기반 취업 플랫폼 TRY-CATCH를 **무료 인프라(Oracle Cloud Always Free + TiDB Cloud)** 로 배포하기 위해 정리한 레포입니다.
-배포 환경에 맞게 설정을 환경변수화하고, **AI 맞춤 공고 추천**과 **체험 공고 RAG 상담봇**을 추가했습니다. (배포 진행 중)
+배포 환경에 맞게 설정을 환경변수화하고, **AI 맞춤 공고 추천**과 **체험 공고 RAG 상담봇**을 추가했습니다.
+
+**🔗 Live: https://54-253-176-155.sslip.io** (데모 계정은 포트폴리오(노션)에 안내)
+
+> Oracle Always Free(오사카) A1·AMD 용량이 계속 부족해, 같은 docker-compose를 AWS 무료 플랜 계정의 기존 t4g.small(ARM)에 함께 올려 운영 중입니다.
+> 이미지는 로컬(arm64)에서 빌드해 전달하고, Spring 힙은 `JAVA_OPTS`(-Xmx320m)로 낮춰 2GB 서버를 나눠 씁니다. Oracle 자리가 나면 그대로 옮길 수 있습니다.
 
 | | |
 | --- | --- |

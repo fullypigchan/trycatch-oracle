@@ -12,5 +12,5 @@ WORKDIR /app
 ENV TZ=Asia/Seoul
 COPY --from=build /src/build/libs/*.jar app.jar
 EXPOSE 10000
-# 1GB 힙 상한: 같은 서버에서 AI 서버·Caddy와 메모리를 나눠 씀(A1 12GB)
-ENTRYPOINT ["java", "-Xmx1g", "-jar", "/app/app.jar"]
+# 힙 상한 기본 1GB(A1 12GB 기준). 작은 서버에서는 server.vars 의 JAVA_OPTS 로 낮춘다(예: -Xmx384m)
+ENTRYPOINT ["sh", "-c", "exec java ${JAVA_OPTS:--Xmx1g} -jar /app/app.jar"]
