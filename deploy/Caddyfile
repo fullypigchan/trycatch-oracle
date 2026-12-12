@@ -1,6 +1,8 @@
 # 도메인만 지정하면 Caddy가 Let's Encrypt 인증서를 자동 발급·갱신한다.
 {$DOMAIN} {
 	encode gzip
+	# 루트 주소는 앱에 매핑이 없어 404 → 실제 첫 화면(공고 목록)으로 보냄
+	redir / /qna/list 302
 	reverse_proxy app:10000
 	# AI 서버는 외부에 노출하지 않음(Spring 경유만 허용)
 }
