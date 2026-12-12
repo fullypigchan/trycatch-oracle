@@ -3170,3 +3170,81 @@ strong {
         transform: translateX(-50%);
     }
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    /* 메인 배너 래퍼 고정폭 해제 */
+    .main-banner-wrap {
+        width: 100% !important;
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
+
+    /* 그랜드 배너 래퍼 고정폭 해제 */
+    .grand_banner_wrap {
+        width: 100% !important;
+        padding: 0 12px;
+        box-sizing: border-box;
+        margin-top: 20px;
+    }
+
+    /* 배너 가로 넘침 방지 */
+    .grand_banner_wrap .list_banner_5xn,
+    .grand_banner_wrap .list_banner_5xn.type2,
+    .grand_banner_wrap .list_vvip,
+    .grand_banner_wrap .list_firstvvip,
+    .grand_banner_wrap .list {
+        width: 100% !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* 배너 상단 큰 배너 */
+    #banner-area .bnr-big {
+        width: 100% !important;
+        height: auto !important;
+    }
+    #banner-area .bnr-service {
+        display: none;
+    }
+    #banner-area > div {
+        height: auto !important;
+    }
+
+    /* 채용공고 목록 그리드 → 1열 또는 2열 */
+    .grand_banner_wrap .list li {
+        width: calc(50% - 8px) !important;
+        float: none !important;
+    }
+
+    /* 하단 섹션 래퍼 */
+    .l-wrap-bottom.l-gamejob-wrap .l-gamejob {
+        width: 100% !important;
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
+    .l-wrap-bottom.l-gamejob-wrap .l-gamejob .list {
+        width: 100% !important;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .l-wrap-bottom.l-gamejob-wrap .l-gamejob .item {
+        width: calc(50% - 8px) !important;
+        float: none !important;
+        margin-right: 0 !important;
+    }
+
+    /* 채용 목록 1열 */
+    #point .point-left {
+        width: 100%;
+    }
+}
+
+/* ===== 소형 모바일 (≤480px) ===== */
+@media (max-width: 480px) {
+    .grand_banner_wrap .list li,
+    .l-wrap-bottom.l-gamejob-wrap .l-gamejob .item {
+        width: 100% !important;
+    }
+}

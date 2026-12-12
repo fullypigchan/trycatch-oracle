@@ -17899,3 +17899,103 @@ address, caption, em {
     color: #333;
     text-decoration: underline;
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    body {
+        min-width: 0 !important;
+        overflow-x: hidden;
+    }
+    #wrap {
+        width: 100% !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box;
+    }
+    /* 사이드바 모바일에서 숨김 */
+    .side-navigation {
+        display: none !important;
+    }
+    /* 메인 컨텐츠 영역 전체 너비 */
+    #container,
+    .container {
+        display: block !important;
+        float: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 12px 16px 40px !important;
+        box-sizing: border-box;
+    }
+    #content,
+    #container #content {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+    /* 글 상세 보기 영역 */
+    .viewContWrap {
+        padding: 16px !important;
+        box-sizing: border-box;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+    /* 본문 이미지 */
+    .viewContWrap .contBox .cont img,
+    .viewContWrap img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+    /* 썸네일 이미지 */
+    .attach-box {
+        flex-direction: column;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+    .attach-box .thumb-img-area {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 60px;
+    }
+    /* 프로필 영역 */
+    .lyProfileHome .myInfoSec {
+        padding: 16px !important;
+        box-sizing: border-box;
+    }
+    .lyProfileHome .myInfoSec .proThumb {
+        float: none !important;
+        margin: 0 auto 12px !important;
+    }
+    /* 댓글 영역 */
+    .gjContent .viewPage .commentTemp_1.comment-wrap .commentTxt {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+    .gjContent .viewPage .commentTemp_1.comment-wrap .commentTxt textarea {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+    /* 테이블 */
+    table {
+        width: 100% !important;
+        table-layout: auto;
+    }
+    /* 이미지 전체 */
+    img {
+        max-width: 100% !important;
+        height: auto;
+    }
+    /* 포스트 유틸 버튼 */
+    .viewContWrap .post-util {
+        flex-wrap: wrap;
+    }
+}
+
+/* ===== 모바일 소형 (≤480px) ===== */
+@media (max-width: 480px) {
+    #container,
+    .container {
+        padding: 8px 12px 32px !important;
+    }
+    .viewContWrap {
+        padding: 12px !important;
+    }
+}

@@ -1347,3 +1347,105 @@ div {
     top: 10px;
     right: 10px;
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    /* 컨테이너 고정폭 해제 */
+    .container,
+    .top-area .container,
+    .section01 .container,
+    .section02 .container {
+        width: 100% !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        box-sizing: border-box;
+    }
+    .container {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    /* 상단 영역 */
+    .top-area {
+        height: auto;
+        padding: 16px 0;
+    }
+
+    /* 섹션 이미지 목록 세로 스택 */
+    .section02 .container .sec_imgs ul {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    .section02 .container .sec_imgs ul li {
+        width: 100% !important;
+        margin-bottom: 16px !important;
+    }
+
+    /* 이미지 반응형 */
+    .section02 .container .sec_imgs ul li .img img,
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* ===== 모바일: 추가 고정폭 해제 ===== */
+@media (max-width: 768px) {
+    /* 섹션01 텍스트 1240px 해제 */
+    .section01 .section01_texts {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* recruitWrap / hireWrap 등 1270px / min-width 1100px 해제 */
+    .recruitWrap,
+    .hireWrap,
+    .agencyWrap,
+    .interview,
+    .section04 .container .section04_swiper .recruitWrap {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* secContents 1100px 해제 */
+    .secContents {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 40px 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* section06 이미지 442px 해제 */
+    .section06 .container .section06_imgs {
+        flex-direction: column !important;
+        gap: 16px !important;
+        overflow: hidden !important;
+    }
+    .section06 .container .section06_imgs > div {
+        width: 100% !important;
+        height: auto !important;
+    }
+    .section06 .container .section06_imgs > div .img {
+        width: 100% !important;
+    }
+
+    /* 팝업 버튼 */
+    .btn_popup {
+        position: static !important;
+        width: auto !important;
+        max-width: 100% !important;
+    }
+
+    /* 전체 overflow 클리핑 */
+    .section01,
+    .section03,
+    .section04,
+    .section05,
+    .section06 {
+        overflow-x: hidden !important;
+    }
+}

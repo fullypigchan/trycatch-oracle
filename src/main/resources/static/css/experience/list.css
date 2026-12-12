@@ -9575,3 +9575,93 @@ body.fixed #nav ul li:last-child:after {
     text-align: center;
     color: #222;
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    /* 헤더 고정폭 해제 */
+    #topArea .topContent {
+        width: 100% !important;
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
+    #topArea .logo img {
+        height: 36px;
+    }
+    #topArea {
+        height: auto;
+        min-height: 50px;
+    }
+
+    /* 메인 컨테이너들 고정폭 해제 */
+    .lgiSubMain .globalBar .innerBar,
+    .lgiSubMain #header .section .inner,
+    .lgiSubMain #footer .adFooter,
+    .lgiSubMain #footer .btmNtc,
+    .lgiSubMain #footer .btmSvc,
+    .lgiSubMain #footer .btmHelp,
+    .lgiSubMain #footer .copyright,
+    .lgiSubMain #container,
+    .lgiSubMain .container,
+    .lgiSubMain #content {
+        width: 100% !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 채용 목록 1200px 컨테이너 해제 */
+    #container,
+    .container {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+
+    /* 사이드 메뉴 모바일 숨김 */
+    .lgiSubMain #content .rcr_lnb {
+        display: none !important;
+    }
+
+    /* 채용 콘텐츠 영역 */
+    .lgiSubMain #content .rcr_body {
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+
+    /* 대형 목록들 1100px 해제 */
+    .content-wrap,
+    .search-wrap,
+    .filter-wrap {
+        width: 100% !important;
+        overflow-x: auto;
+    }
+
+    /* 필터 태그들 가로 스크롤 */
+    .filter-tags,
+    .search-filter {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* 채용 카드 그리드 2열 → 1열 */
+    .recruit-list,
+    .lst-recruit {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    .recruit-list li,
+    .lst-recruit li {
+        width: 100% !important;
+        float: none !important;
+    }
+}
+
+/* ===== 소형 모바일 (≤480px) ===== */
+@media (max-width: 480px) {
+    #topArea .topMenu > li > a {
+        font-size: 12px;
+        padding: 16px 6px;
+    }
+}

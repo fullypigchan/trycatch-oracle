@@ -2190,3 +2190,201 @@ button, input, select {
     background-color: #e8e8e8;
     content: "";
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    /* 헤더 전체 가로 오버플로 방지 */
+    #headerWrap,
+    #headerWrap #header {
+        overflow-x: hidden;
+    }
+
+    /* headInner: 로고+검색 한 줄, 1200px 고정폭 해제 */
+    #headerWrap.gnbTheme1200 .headInner,
+    #headerWrap .headInner {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 12px;
+        box-sizing: border-box;
+        flex-wrap: wrap;
+        min-height: 56px;
+    }
+
+    /* 로고 축소 */
+    #headerWrap #header .headInner .jkLogo {
+        height: 48px;
+        flex-shrink: 0;
+    }
+    #headerWrap #header .headInner .jkLogo a img {
+        height: 36px;
+    }
+
+    /* 검색창 모바일 최적화 */
+    #headerWrap #header .headInner .search {
+        width: calc(100% - 120px) !important;
+        margin-left: 10px;
+        height: 36px;
+        flex: 1 1 0;
+        min-width: 0;
+    }
+    #headerWrap #header .headInner .search fieldset .smKey input#stext {
+        font-size: 13px;
+        height: 32px;
+        padding: 6px 10px;
+    }
+
+    /* 자동완성 드롭다운 너비 맞춤 */
+    #headerWrap #header .headInner .search fieldset .autoSearchStop {
+        width: 100% !important;
+        left: 0 !important;
+    }
+
+    /* 배너 영역 모바일에서 숨김 (공간 부족) */
+    #headerWrap #header .headInner .headBann {
+        display: none !important;
+    }
+
+    /* 네비게이션 바: 1200px min-width 해제, 가로 스크롤 */
+    #headerWrap #header .headNavBar {
+        height: auto !important;
+        min-height: 48px;
+    }
+    #headerWrap #header .headNavBar,
+    #headerWrap #header .headNavBar .navInner {
+        width: 100% !important;
+        overflow-x: auto;
+        overflow-y: visible;
+        -webkit-overflow-scrolling: touch;
+    }
+    #headerWrap #header .headNavBar .navInner {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
+
+    /* jkNavArea: 1200px min-width 해제 */
+    #headerWrap #header .headNavBar .jkNavArea {
+        min-width: unset !important;
+        width: auto;
+        flex-shrink: 0;
+        gap: 8px;
+    }
+
+    /* 서비스 nav: 가로 스크롤 가능하도록 */
+    #headerWrap #header .headNavBar .jkNavArea .serviceNav {
+        display: flex;
+        flex-shrink: 0;
+        column-gap: 12px;
+        white-space: nowrap;
+    }
+
+    /* nav 링크 텍스트 크기 축소 */
+    #headerWrap #header .headNavBar .jkNavArea .serviceNav .navItem .linkItem span.spNav {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    /* 사용자 nav: 아이콘만 또는 작게 */
+    #headerWrap #header .headNavBar .userNav {
+        display: flex;
+        flex-shrink: 0;
+        column-gap: 8px;
+        margin-left: 8px;
+    }
+    #headerWrap #header .headNavBar .jkNavArea .userNav .userNav-item > a {
+        font-size: 13px;
+        line-height: 48px;
+    }
+    #headerWrap #header .headNavBar .jkNavArea .userNav .userNav-item.corp > a {
+        font-size: 13px;
+        height: 30px;
+        padding: 0 8px;
+    }
+
+    /* 사용자 이름 텍스트 길면 말줄임 */
+    #headerWrap #header .headNavBar .jkNavArea .userNav .userNav-item .user-name {
+        max-width: 60px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: inline-block;
+        font-size: 13px;
+    }
+
+    /* gnbTheme1200 navInner 폭 해제 */
+    #headerWrap.gnbTheme1200 .headNavBar .navInner {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    #headerWrap.gnbTheme1200 .lyNavWrap {
+        width: 100% !important;
+        min-width: unset !important;
+    }
+
+    /* 드롭다운 메뉴 위치 조정 */
+    .notification .popup-notification {
+        left: auto;
+        right: 0;
+        width: 280px;
+    }
+
+    /* 로그인/회원가입 txt 버튼 작게 */
+    #headerWrap #header .headNavBar .jkNavArea .userNav .userNav-item.login a,
+    #headerWrap #header .headNavBar .jkNavArea .userNav .userNav-item.join a {
+        font-size: 13px;
+    }
+
+    /* 별포인트 버튼 */
+    .star-button {
+        font-size: 13px;
+    }
+    .star-button::before {
+        width: 16px;
+        height: 16px;
+        margin-right: 4px;
+    }
+
+    /* lyMyArea 드롭다운 위치 보정 */
+    #headerWrap #header .headNavBar .jkNavArea .userNav .userNav-item.corp .lyMyArea {
+        right: 0;
+        left: auto;
+    }
+}
+
+/* ===== 소형 모바일 (≤480px) ===== */
+@media (max-width: 480px) {
+    #headerWrap #header .headInner .search {
+        width: calc(100% - 100px) !important;
+    }
+    #headerWrap #header .headNavBar .jkNavArea .serviceNav .navItem .linkItem span.spNav {
+        font-size: 13px;
+    }
+    /* 별포인트·기업서비스 텍스트 숨기고 아이콘만 */
+    .star-button .star-text,
+    #headerWrap #header .headNavBar .jkNavArea .userNav .userNav-item.corp > a .spGnb {
+        display: none;
+    }
+}
+
+/* ===== 헤더 nav 오버플로 추가 클리핑 ===== */
+@media (max-width: 768px) {
+    /* headNavBar 외부에서 nav 클리핑 */
+    #headerWrap #header .headNavBar {
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+    /* navInner 가로 스크롤 활성화 */
+    #headerWrap #header .headNavBar .navInner {
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE/Edge */
+    }
+    #headerWrap #header .headNavBar .navInner::-webkit-scrollbar {
+        display: none; /* Chrome/Safari */
+    }
+}

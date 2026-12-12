@@ -13,3 +13,16 @@
 
 /* AI 카드가 보이면 기존 슬라이더 화살표를 슬라이더(아래 줄) 높이에 맞춤 */
 .topContent_onepick:has(.ai-onepick:not([hidden])) .celebrate-btn { top: auto; bottom: 80px; }
+
+
+/* ===== 모바일 (≤768px) ===== */
+@media screen and (max-width: 768px) {
+    .ai-onepick-list {
+        grid-template-columns: 1fr !important;
+    }
+
+    .ai-onepick { margin: 8px 0 12px; }
+
+    .ai-onepick-title { font-size: 14px; }
+    .ai-onepick-reason { font-size: 12px; }
+}

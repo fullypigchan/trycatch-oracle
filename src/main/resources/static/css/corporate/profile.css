@@ -2093,3 +2093,41 @@ address, caption, em {
     height: 42px;
     background-position: -88px -180px;
 }
+
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    #wrap { min-width: 0 !important; }
+
+    #wrap #container {
+        width: 100% !important;
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
+
+    /* 사이드바 → 위로 쌓기 */
+    #wrap #container #sideNav {
+        float: none;
+        width: 100%;
+        margin-bottom: 16px;
+    }
+    #sideNav .nav ul { padding: 12px 16px; }
+    #sideNav .nav li { padding: 8px 0; font-size: 14px; }
+    #sideNav .adLeftBx { display: none; }
+
+    /* 메인 콘텐츠 */
+    #wrap #container.sideTrue #content {
+        float: none;
+        width: 100%;
+    }
+
+    /* 폼 */
+    .artCompany { padding: 16px 12px; }
+
+    /* 테이블 형식 폼 행 */
+    .infoTbBx .tbRow { display: block; }
+}
+
+@media (max-width: 480px) {
+    .artCompany { padding: 12px; }
+}

@@ -765,3 +765,113 @@ div.noticeBx ul li:before {
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    #wrap { min-width: 0 !important; }
+
+    /* 배너 */
+    .banner-smartfit-notice { margin-top: 20px; margin-bottom: 16px; }
+    .banner-smartfit-notice .smartfit-banner-link { height: auto; }
+
+    /* 본문 컨테이너 */
+    #wrap #container {
+        width: 100% !important;
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
+    div#wrap div#container { width: 100% !important; }
+
+    /* 공고 콘텐츠 카드 */
+    .mtcSubNotice div.noticeContent { padding: 16px; border-radius: 12px; }
+
+    /* 탭 메뉴: 가로 스크롤 */
+    div.mtcTplTab ul.tabItems {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+    }
+    div.mtcTplTab ul.tabItems::-webkit-scrollbar { display: none; }
+    div.mtcTplTab ul.tabItems li { min-width: 70px; white-space: nowrap; flex-shrink: 0; }
+
+    /* 검색/정렬 영역 */
+    .sort-select-box {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 12px;
+    }
+    .sort-select-box .drop-down-box { margin-top: 0; padding-left: 0; }
+    .sort-select-box .search-box {
+        float: none;
+        width: 100%;
+        margin-right: 0;
+    }
+    .sort-select-box .search-box input { width: 100%; margin-left: 0; }
+    .input-box_common .search-button { right: 2px; }
+
+    /* 프로그램 카드 목록: 1열 */
+    .scSelectWrap { padding-top: 16px; }
+    .scSelectWrap .selectInner { width: 100%; }
+    .scSelectWrap .selectInner .scSelectAppList { gap: 12px; }
+    .scSelectWrap .selectInner .scSelectAppList > * { width: 100% !important; }
+    .scSelectWrap .selectInner .scSelectAppList .scSelectAppItem {
+        height: auto;
+        min-height: 180px;
+        padding: 16px 0;
+    }
+    .scSelectWrap .selectInner .scSelectAppList .scSelectAppItem .manager .department p {
+        max-width: 70vw;
+    }
+    .scSelectWrap .selectInner .scSelectAppList .scSelectAppItem .program-detail-link { max-height: none; }
+    .scSelectWrap .selectInner .scSelectAppList .scSelectAppItem .program-detail-link .program-title .title {
+        font-size: 16px;
+    }
+
+    /* 필터 모달 */
+    .filter-modal { left: 0; right: 0; min-width: 0; width: 100% !important; }
+    .select-modal_common { width: auto; }
+
+    /* 맨위로 버튼 */
+    .mtcTopBx .mtcBtn { left: auto; right: 16px; margin-left: 0; }
+
+    /* 공지사항 박스 */
+    div.noticeBx { padding: 12px; }
+
+    /* 빈 목록 */
+    div.scNoSelectWrap { padding: 60px 0; }
+}
+
+@media (max-width: 480px) {
+    .mtcSubNotice div.noticeContent { padding: 12px; }
+    .scSelectWrap .selectInner .scSelectAppList .scSelectAppItem .manager { margin: 0 12px; }
+    .scSelectWrap .selectInner .scSelectAppList .scSelectAppItem .program-detail-link .program-title { padding: 0 12px; }
+    .scSelectWrap .selectInner .scSelectAppList .scSelectAppItem .program-detail-link .keywords { padding: 0 0 0 12px; }
+    .scSelectWrap .selectInner .scSelectAppList .scSelectAppItem .program-detail-link .program-description { padding: 0 12px; }
+}
+
+
+/* ===== 모바일 overflow-x 추가 패치 (≤768px) ===== */
+@media (max-width: 768px) {
+    html, body { overflow-x: hidden; }
+    #wrap { overflow-x: hidden; }
+    fieldset { max-width: 100%; box-sizing: border-box; }
+    .scSelectWrap .selectInner {
+        width: 100% !important;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .scSelectWrap .selectInner .scSelectAppList .scSelectAppItem .manager .department p {
+        max-width: 70vw;
+        white-space: normal;
+        word-break: break-word;
+    }
+    .scSelectWrap .selectInner .scSelectAppList .scSelectAppItem .program-detail-link .program-description p {
+        white-space: normal;
+        overflow: visible;
+        word-break: break-word;
+    }
+}

@@ -154,3 +154,23 @@ body {
     left: 10%;
     background: rgba(129, 199, 132, 0.15);
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    .container {
+        padding: 24px 16px;
+    }
+    .error-code {
+        font-size: 100px;
+    }
+    .error-title {
+        font-size: 22px;
+    }
+    .error-message {
+        font-size: 15px;
+    }
+    .home-button {
+        padding: 12px 28px;
+        font-size: 15px;
+    }
+}

@@ -3068,3 +3068,141 @@ h1, h2, h3, h4, h5, h6 {
     cursor: default;
     pointer-events: none;
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    /* 메인 래퍼 고정폭 해제 */
+    #wrap {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+    }
+
+    /* 사이드 네비게이션: 모바일에서 숨김 (공간 부족) */
+    .side-navigation {
+        display: none !important;
+    }
+
+    /* 컨테이너: float 해제, 전체 너비 */
+    #container,
+    .container {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        float: none !important;
+        display: block !important;
+        padding: 16px 12px !important;
+        box-sizing: border-box;
+    }
+
+    /* 스와이퍼 태그 슬라이더 가로 스크롤 */
+    .swiper-container {
+        touch-action: pan-y;
+    }
+
+    /* 검색 & 타이틀 영역 */
+    .top-title-wrap {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    /* QnA 목록 카드들 */
+    .list-wrap,
+    .list-wrap li,
+    .list-wrap .list-item {
+        width: 100% !important;
+    }
+
+    /* 필터 영역 */
+    .search-title-wrap {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* 태그 필터 버튼들 */
+    .labelSwiper .swiper-wrapper {
+        display: flex;
+        flex-wrap: nowrap;
+    }
+
+    /* 그룹 레이어 */
+    .group-search-layer {
+        width: 90% !important;
+        left: 5% !important;
+        right: 5% !important;
+    }
+
+    /* 버튼들 텍스트 크기 */
+    .btn-question,
+    .btn-write {
+        font-size: 14px;
+    }
+}
+
+/* ===== 소형 모바일 (≤480px) ===== */
+@media (max-width: 480px) {
+    #container,
+    .container {
+        padding: 12px 8px !important;
+    }
+}
+
+/* ===== 모바일 추가 수정: #content 고정폭 해제 ===== */
+@media (max-width: 768px) {
+    #content,
+    #container #content,
+    .qnaSearchWrap,
+    .devQnaMainLayer {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    /* 검색 폼 너비 */
+    .header-search-form,
+    .jkSchInput.keywordSearch {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    /* 검색 입력창 */
+    .schInp {
+        font-size: 14px;
+    }
+    /* 목록 아이템들 overflow 방지 */
+    .lst-box,
+    .lst-box li,
+    .box-lst {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+    /* 내부 요소들 가로 넘침 방지 */
+    .viewContWrap,
+    .viewContWrap .contBox,
+    .viewContWrap .contBox img,
+    .viewContWrap .contBox table,
+    .viewContWrap .contBox pre {
+        max-width: 100% !important;
+        overflow-x: auto;
+    }
+}
+
+/* ===== 모바일: recommendSwiper 오버플로 방지 ===== */
+@media (max-width: 768px) {
+    /* recommendSwiper overflow:visible로 인한 가로 스크롤 방지 */
+    .recommendSwiper {
+        overflow: hidden !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .recommendSwiper .swiper-container {
+        overflow: hidden !important;
+    }
+    /* 메인 콘텐츠 전체 클리핑 */
+    #content,
+    .qnaSearchWrap {
+        overflow-x: hidden !important;
+    }
+}

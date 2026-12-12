@@ -2168,3 +2168,95 @@ body.se2_inputarea .tempate-detailed-summary-root.pc {
         flex-direction: column;
     }
 }
+
+
+/* ===== 모바일 (≤768px) 추가 ===== */
+@media (max-width: 768px) {
+    .page-wrapper { min-width: 0 !important; }
+
+    .content-wrapper {
+        width: 100% !important;
+        padding: 0 12px;
+        padding-bottom: 20px;
+    }
+
+    /* 폼 섹션 패딩 */
+    .register-form { padding: 16px 0; }
+    .form-section { padding: 20px 12px; }
+    .regContent .regSec { padding: 20px 12px; }
+    .regEditSec .regNotice { padding: 16px 12px; }
+
+    /* 폼 행: 라벨 위로 */
+    .form-row {
+        padding-left: 0;
+        padding-right: 0;
+        margin-top: 20px;
+    }
+    .form-row__label {
+        position: static;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    /* 입력 필드 */
+    .inpTxItem input,
+    .managerModified .mngFormRow .mngInpBx .inpTxItem input[type=text] {
+        width: 100% !important;
+    }
+    .input-field { width: 100%; }
+    .input-field--date { width: 130px; }
+    .input-field-wrap input { width: 130px; }
+
+    /* 날짜 범위 */
+    .date-range-input { flex-wrap: wrap; gap: 6px; }
+
+    /* 주소 입력 */
+    .address-input { flex-wrap: wrap; gap: 8px; }
+    .input-field--address { width: 100%; margin-right: 0; }
+
+    /* 담당자 행 */
+    .managerModified .mngFormRow .titMngField {
+        float: none;
+        width: 100%;
+        height: auto;
+        padding: 10px 12px;
+        line-height: normal;
+        margin-bottom: 4px;
+        border-radius: 4px;
+    }
+    .managerModified .mngFormRow .mngInpBx {
+        float: none;
+        padding-left: 0;
+        width: 100%;
+    }
+
+    /* 서브폼 영역 */
+    .sub-form-area { padding: 10px 0 10px 0; }
+    .checkbox-group-tit { position: static; transform: none; width: 100%; padding: 0 0 8px; display: block; }
+
+    /* 저장 바 */
+    .save-bar-inner {
+        width: 100% !important;
+        padding: 10px 12px;
+        height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+    .save-bar-buttons {
+        float: none;
+        display: flex;
+        gap: 8px;
+    }
+    .save-bar-buttons button { height: 48px; }
+    .PreSave-button { width: 90px; }
+    .Form-Submit-button { width: 110px; }
+
+    /* 푸터 */
+    .footer__container { width: 100%; padding: 0 12px; }
+}
+
+@media (max-width: 480px) {
+    .register-form { padding: 12px 0; }
+    .section-header__title { font-size: 22px; }
+}

@@ -6902,3 +6902,133 @@ address, caption, em {
 .create-menu-item.carrier::before {
     background-position: -216px -431px;
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    body {
+        min-width: 0 !important;
+        overflow-x: hidden;
+    }
+    #wrap {
+        width: 100% !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box;
+    }
+    /* 사이드바 모바일에서 숨김 */
+    .side-navigation {
+        display: none !important;
+    }
+    /* 메인 컨텐츠 영역 전체 너비 */
+    #container,
+    .container {
+        display: block !important;
+        float: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 12px 16px 40px !important;
+        box-sizing: border-box;
+    }
+    #content,
+    #container #content {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+    .gjContainer {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+    /* 리스트 페이지 컨텐츠 컨테이너 */
+    .contents-container {
+        width: 100% !important;
+        padding: 10px 0 !important;
+        box-sizing: border-box;
+    }
+    /* 상단 타이틀 + 검색 영역 */
+    .contents .contents-top {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .contents .serch-wrap .serch-inner input {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+    /* 카드/리스트 아이템 너비 */
+    .contents .contents-section a {
+        box-sizing: border-box;
+    }
+    /* 테이블 오버플로우 방지 */
+    table {
+        width: 100% !important;
+        table-layout: fixed;
+    }
+    /* 이미지 오버플로우 방지 */
+    img {
+        max-width: 100% !important;
+        height: auto;
+    }
+    /* 페이지네이션 */
+    .tplPagination {
+        text-align: center;
+    }
+}
+
+/* ===== 모바일 소형 (≤480px) ===== */
+@media (max-width: 480px) {
+    #container,
+    .container {
+        padding: 8px 12px 32px !important;
+    }
+    .contents .title-wrap h2 {
+        font-size: 17px !important;
+    }
+}
+
+
+/* ===== 모바일 추가 픽스: headline / 320px ===== */
+@media (max-width: 768px) {
+    /* headline 섹션 반응형 */
+    .goodjob-tip .headline {
+        height: auto !important;
+        padding-left: 0 !important;
+        padding-top: 12px !important;
+        padding-bottom: 12px !important;
+    }
+    .goodjob-tip .headline-item.image {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        padding-top: 0 !important;
+        margin-bottom: 12px !important;
+    }
+    .goodjob-tip .headline-item.image .thumbnail img {
+        width: 100% !important;
+        height: auto !important;
+    }
+    .goodjob-tip .headline-item {
+        padding-left: 0 !important;
+        margin-left: 12px !important;
+        margin-right: 12px !important;
+    }
+    /* keyword 태그 버튼 가로 스크롤 보장 */
+    .goodjob-tip .keyword {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    .keyword {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    /* 검색 인풋 width 오버라이드 (inline style 대응) */
+    .gjSortInp .devTplSchPh .inpWrap {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+    .gjSortInp .devTplSchPh .inpWrap input {
+        max-width: calc(100% - 50px) !important;
+        box-sizing: border-box;
+    }
+}

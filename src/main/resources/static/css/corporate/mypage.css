@@ -370,3 +370,10 @@ fieldset, img {
     white-space: nowrap;
     text-overflow: ellipsis;
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    #wrap { min-width: 0 !important; }
+
+    .inner { width: 100% !important; padding-left: 12px; padding-right: 12px; }
+}

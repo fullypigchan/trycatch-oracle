@@ -1969,3 +1969,109 @@ h1, h2, h3, h4, h5, h6 {
 .create-menu-item.carrier::before {
     background-position: -216px -431px;
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    body {
+        min-width: 0 !important;
+        overflow-x: hidden;
+    }
+    #wrap {
+        width: 100% !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box;
+    }
+    /* 사이드바 모바일에서 숨김 */
+    .side-navigation {
+        display: none !important;
+    }
+    /* 메인 컨텐츠 영역 전체 너비 */
+    #container,
+    .container {
+        display: block !important;
+        float: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 12px 0 40px !important;
+        box-sizing: border-box;
+    }
+    #content,
+    #container #content {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+    /* 글수정 에디터 영역 */
+    .lyWriteBoard .writeBoxWrap {
+        padding: 0 12px !important;
+        box-sizing: border-box;
+        width: 100% !important;
+    }
+    .lyWriteBoard .writeBoxWrap .jkTxInput {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+    .lyWriteBoard .writeBoxWrap .jkTxInput .inpWrap .jkSchInp {
+        width: 100% !important;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+    .lyWriteBoard .writeBoxWrap .uiPlaceholder {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+    .lyWriteBoard .writeBoxWrap .uiPlaceholder textarea {
+        width: 100% !important;
+        box-sizing: border-box;
+        min-height: 200px;
+    }
+    .editor-util {
+        flex-wrap: wrap;
+        width: 100% !important;
+    }
+    .editor-util .layer-box-wrap {
+        width: calc(100vw - 32px) !important;
+        max-width: 480px;
+        left: 0 !important;
+        box-sizing: border-box;
+    }
+    .tag-input {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+    .tag-input input {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+    .lyWriteBoard .selectBoxWrap {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+    img {
+        max-width: 100% !important;
+        height: auto;
+    }
+    .attach-box {
+        flex-direction: column;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+    .lyWriteBoard .writeBoxWrap .btnCommWrap {
+        width: 100% !important;
+        box-sizing: border-box;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+/* ===== 모바일 소형 (≤480px) ===== */
+@media (max-width: 480px) {
+    #container,
+    .container {
+        padding: 8px 0 32px !important;
+    }
+    .lyWriteBoard .writeBoxWrap {
+        padding: 0 8px !important;
+    }
+}

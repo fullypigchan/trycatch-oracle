@@ -1171,3 +1171,127 @@ input[type=checkbox]:checked+.checkbox-label_common {
     height: 32px;
     background: url("/images/corporate/icon_close.png") no-repeat 50%;
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    #wrap { min-width: 0 !important; }
+
+    /* 섹션 컨테이너 */
+    #wrap #container.section-wrap,
+    .section-wrap {
+        width: 100% !important;
+        flex-direction: column;
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
+    .participant-list-section {
+        width: 100% !important;
+        margin: 0;
+    }
+    .participant-list-section .inner {
+        width: 100% !important;
+        margin: 0;
+    }
+
+    /* 카드 패딩 */
+    .participant-list-section .border-round-section { padding: 16px 12px; }
+
+    /* 타이틀 */
+    .participant-list-section .topArea { margin-bottom: 12px; }
+    .subTits { font-size: 18px; }
+
+    /* 상태 탭: 가로 스크롤 */
+    .participant-list-section .status-box .status-list {
+        float: none;
+        display: flex;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 0;
+    }
+    .participant-list-section .status-box .status-list::-webkit-scrollbar { display: none; }
+    .participant-list-section .status-box .status-list li {
+        float: none;
+        flex-shrink: 0;
+        padding: 0 12px;
+        white-space: nowrap;
+    }
+
+    /* 검색/필터 행 */
+    .participant-list-section .sort-select-box { margin-top: 12px; }
+    .participant-list-section .sort-select-box .search-box {
+        float: none;
+        width: 100%;
+        margin-right: 0;
+        margin-top: 8px;
+    }
+    .participant-list-section .sort-select-box .filter-button { float: right; }
+
+    /* 필터 모달 */
+    .filter-modal {
+        left: 0;
+        right: 0;
+        width: 100% !important;
+        min-height: auto;
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        max-height: 90vh;
+        overflow-y: auto;
+        z-index: 500;
+    }
+    .filter-modal > .content-box { padding: 16px; min-height: auto; }
+    .filter-modal > .content-box .filter-box {
+        float: none !important;
+        width: 100%;
+        margin-left: 0 !important;
+        margin-top: 12px;
+    }
+    .filter-modal > .content-box .filter-box:first-child { margin-top: 0; }
+    .filter-modal > .content-box .filter-box.etc { width: 100%; }
+    .filter-modal > .content-box .filter-box.etc ul:first-child,
+    .filter-modal > .content-box .filter-box.etc ul:nth-child(2) { float: none; }
+    .filter-modal > .button-box { flex-wrap: wrap; gap: 8px; }
+    .filter-modal > .button-box .filterSelItem { width: 100%; margin-top: 0; }
+    .filter-modal > .button-box .search-reset { position: static; }
+    .filter-modal > .button-box .search-button {
+        position: static;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    /* 참여자 테이블: 가로 스크롤 */
+    .participant-list-section .participant-list-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        min-width: 650px;
+    }
+
+    /* 검색 키워드 박스 */
+    .participant-list-section .search-keyword-box { flex-wrap: wrap; }
+
+    /* 맨위로 버튼 */
+    .mtcTopBx .mtcBtn { left: auto; right: 16px; margin-left: 0; }
+
+    /* 안내 박스 */
+    .participant-list-section .notice-box { padding: 12px; }
+
+    /* 피드백 모달 */
+    .common-modal.feedback-modal .modal-contents {
+        width: 95vw;
+        padding: 24px 16px;
+    }
+    .feedback-modal .modal-data .data-info .row_group .form_feedback .col_2 {
+        width: 100%;
+    }
+    .common-modal.feedback-modal .modal-bts {
+        width: 100%;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .participant-list-section .border-round-section { padding: 12px; }
+    .participant-list-table .name { font-size: 15px; }
+}

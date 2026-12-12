@@ -1101,3 +1101,82 @@ i.system_system_arrow_right {
 #footer a:hover {
     text-decoration: underline !important;
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    /* 푸터 컨테이너 고정폭 해제 */
+    .footer__wrap,
+    #adFooter .footer__wrap,
+    .footer--long-long .footer__wrap,
+    .footer--long .footer__wrap,
+    .footer--medium .footer__wrap,
+    .footer--small-medium .footer__wrap,
+    .footer--main .footer__wrap,
+    #footer.footer--short > .footer__wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        box-sizing: border-box;
+    }
+
+    /* 광고 배너 세로 스택 */
+    .footer__advertisement {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+    .footer__advertisement--text {
+        flex-basis: auto !important;
+        width: 100%;
+    }
+    .footer__advertisement--image > div {
+        width: 100% !important;
+    }
+    .footer__advertisement--image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* 푸터 도움말/서비스 */
+    .footer--main .footer__wrap,
+    .footer--main .footer__wrap .footer__help,
+    .footer--main .footer__company {
+        width: 100% !important;
+        font-size: 12px;
+    }
+
+    /* 서비스 목록 */
+    .footer__service {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .footer__service li {
+        margin: 0 !important;
+    }
+    .footer__service li a {
+        font-size: 13px !important;
+        line-height: 32px !important;
+    }
+}
+
+/* ===== 모바일: footer 1260px 오버라이드 ===== */
+@media (max-width: 768px) {
+    .footer--main .footer__wrap .footer__notice .notice-wrap,
+    .footer--main .footer__wrap .footer__service,
+    .footer--main .footer__wrap .footer__help {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+    .footer__advertisement--image {
+        max-width: 100% !important;
+        overflow: hidden !important;
+    }
+    .footer__advertisement--image > div {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}

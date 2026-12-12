@@ -327,3 +327,55 @@
 /* AI 상담봇 근거 공고 링크 */
 .chatbot-sources { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
 .chatbot-sources a { color: #008f52; font-size: 12px; text-decoration: underline; word-break: keep-all; }
+
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    .chatbot-toggle {
+        bottom: 20px;
+        right: 10px;
+        width: 52px;
+        height: 52px;
+    }
+    .chatbot-container {
+        right: 10px;
+        bottom: 84px;
+        width: calc(100vw - 20px) !important;
+        max-width: 400px;
+        height: 70vh;
+        max-height: 520px;
+    }
+}
+
+/* ===== 모바일 소형 (≤480px) ===== */
+@media (max-width: 480px) {
+    .chatbot-container {
+        right: 8px;
+        bottom: 80px;
+        width: calc(100vw - 16px) !important;
+        height: 65vh;
+        max-height: 480px;
+    }
+    .chatbot-toggle {
+        right: 8px;
+        bottom: 16px;
+    }
+}
+
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    /* 챗봇 컨테이너: 모바일에서 화면 거의 전체 차지 */
+    .chatbot-container {
+        width: calc(100vw - 20px) !important;
+        max-width: 380px;
+        right: 10px !important;
+        bottom: 80px !important;
+    }
+
+    /* 챗봇 토글 버튼 위치 */
+    .chatbot-toggle {
+        right: 16px !important;
+        bottom: 16px !important;
+    }
+}

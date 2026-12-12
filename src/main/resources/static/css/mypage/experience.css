@@ -3601,3 +3601,310 @@ input[type="date"].ipDate::-webkit-calendar-picker-indicator {
     color: #999;
     line-height: 1.6;
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media screen and (max-width: 768px) {
+
+    /* --- 컨테이너/레이아웃 --- */
+    #wrap {
+        margin-top: 0 !important;
+    }
+
+    #container,
+    .container {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 0 !important;
+        overflow-x: hidden;
+    }
+
+    #secMtu #container {
+        width: 100% !important;
+        min-width: 0 !important;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* --- 사이드바 → 가로 스크롤 탑 네비 --- */
+    .secLnb {
+        order: -1;
+        width: 100% !important;
+        float: none !important;
+        display: flex !important;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        border: none;
+        border-bottom: 1px solid #dce1eb;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .secLnb::-webkit-scrollbar { display: none; }
+
+    .secLnb .lnbGroup {
+        display: inline-flex !important;
+        flex-shrink: 0;
+        padding: 0 !important;
+        border-top: none !important;
+    }
+
+    .secLnb .lnbTit {
+        display: none !important;
+    }
+
+    .secLnb .lnbGroup ul {
+        display: flex;
+        flex-direction: row;
+        gap: 0;
+        margin: 0;
+    }
+
+    .secLnb .lnbGroup li {
+        white-space: nowrap;
+        font-size: 13px !important;
+    }
+
+    .secLnb .lnbGroup a {
+        display: block;
+        padding: 10px 14px !important;
+        white-space: nowrap;
+    }
+
+    /* --- 메인 컨텐츠 --- */
+    .content {
+        width: 100% !important;
+        float: none !important;
+        box-sizing: border-box;
+    }
+
+    .my-content,
+    .my-content-banner {
+        width: 100% !important;
+        float: none !important;
+        box-sizing: border-box;
+    }
+
+    .contWrap {
+        padding: 0 12px 20px !important;
+        border-left: none !important;
+        border-right: none !important;
+    }
+
+    /* --- 헤더 (지원현황 제목) --- */
+    .hdWrap .hd_1 {
+        font-size: 22px !important;
+    }
+
+    .hdWrap .hd_side {
+        font-size: 18px !important;
+    }
+
+    /* --- 지원 상태 통계 (4열 → 2열) --- */
+    .applyStatus li {
+        width: 50% !important;
+        margin-bottom: 12px;
+    }
+
+    .applyStatus li .num {
+        font-size: 24px !important;
+    }
+
+    /* --- 필터 영역 --- */
+    .schFillter {
+        padding: 12px !important;
+    }
+
+    /* --- 팝업 모달 (지원취소 등) --- */
+    .mtuPopup,
+    .popupApplyCancel {
+        width: 92% !important;
+        left: 4% !important;
+        margin-left: 0 !important;
+        top: 10% !important;
+    }
+
+    .mtuPopup > .lyHd {
+        padding: 20px 16px 10px !important;
+        font-size: 20px !important;
+    }
+
+    .mtuPopup > .lyCnt {
+        padding: 0 16px !important;
+    }
+
+    .popupApplyCancel .applyCancel .tit {
+        width: 100% !important;
+        display: block !important;
+    }
+
+    .popupApplyCancel .applyCancel .reasonSel {
+        width: 100% !important;
+        display: block !important;
+    }
+
+    .popupApplyCancel .applyCancel.reason .inpWrap {
+        width: 100% !important;
+        display: block !important;
+    }
+
+    /* --- 체험 공고 카드 리스트 (AI 추천) --- */
+    .ai-recommendations-list ul li,
+    .smartmatch-percentage ul li {
+        flex-direction: column !important;
+        padding: 16px !important;
+    }
+
+    .ai-recommendations-list .recruit-content,
+    .smartmatch-percentage .recruit-content {
+        padding-left: 0 !important;
+        border-left: none !important;
+    }
+
+    .ai-recommendations-list .recruit-apply,
+    .smartmatch-percentage .recruit-apply {
+        width: 100% !important;
+        flex: none !important;
+    }
+
+    /* --- 탭 가로 스크롤 --- */
+    .mtuHome .mtuTab ul {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+    }
+    .mtuHome .mtuTab ul::-webkit-scrollbar { display: none; }
+
+    .mtuHome .mtuTab li,
+    .mtuTab li {
+        min-width: 80px;
+        flex-shrink: 0;
+        width: auto !important;
+    }
+}
+
+/* ===== 소형 모바일 (≤480px) ===== */
+@media screen and (max-width: 480px) {
+
+    .hdWrap .hd_1 { font-size: 18px !important; }
+    .hdWrap .hd_side { font-size: 15px !important; }
+
+    .applyStatus li .num { font-size: 20px !important; }
+    .applyStatus li .txt { font-size: 12px !important; }
+
+    .mtuTab li a {
+        font-size: 13px !important;
+    }
+}
+
+
+/* ===== 모바일 추가 (≤768px) — 필터/이력서/테이블 오버플로우 수정 ===== */
+@media screen and (max-width: 768px) {
+
+    /* 필터 영역 고정폭 제거 */
+    .schFillter .left,
+    .mtuSortArea .left {
+        width: 100% !important;
+        float: none !important;
+        box-sizing: border-box;
+    }
+
+    .schFillter .right,
+    .mtuSortArea .right {
+        width: 100% !important;
+        float: none !important;
+        box-sizing: border-box;
+        margin-top: 8px;
+    }
+
+    .schFillter {
+        overflow-x: hidden;
+    }
+
+    /* 테이블을 블록 레이아웃으로 */
+    .table {
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed !important;
+    }
+
+    /* 이력서 보기 패널 */
+    .resume-view-wrapper,
+    .resume-view-container {
+        width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: hidden;
+        box-sizing: border-box;
+    }
+
+    .resume-application-meta {
+        gap: 12px !important;
+    }
+
+    /* jkNavArea (공고 카드 나열 영역) */
+    .jkNavArea,
+    .dev-jkNavArea {
+        overflow-x: hidden !important;
+        width: 100% !important;
+    }
+
+    /* 링크 버튼이 넘치지 않도록 */
+    .applyCont a,
+    .applyCont .btn {
+        max-width: 100%;
+        box-sizing: border-box;
+        word-break: break-word;
+    }
+
+    /* 폼 인풋 전체폭 */
+    .tplSltBx,
+    .tplSltBx select,
+    input[type="text"],
+    input[type="date"] {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+
+/* ===== 모바일 추가 2 (≤768px) — 테이블 가로 스크롤 처리 ===== */
+@media screen and (max-width: 768px) {
+
+    /* 지원 목록 테이블: 고정폭 col 으로 인해 overflow → 가로 스크롤 허용 */
+    .user-table {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        width: 100% !important;
+    }
+
+    /* contWrap이 클리핑하지 않도록 */
+    .contWrap {
+        overflow-x: auto;
+    }
+
+    /* 필터 버튼 그룹 줄바꿈 */
+    .schFillter .left .down {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px;
+        width: 100% !important;
+    }
+}
+
+
+/* ===== 모바일 추가 3 (≤768px) — body/container 오버플로우 방지 ===== */
+@media screen and (max-width: 768px) {
+    html, body {
+        overflow-x: hidden;
+        max-width: 100vw;
+    }
+
+    #secMtu #container {
+        overflow-x: hidden !important;
+    }
+}

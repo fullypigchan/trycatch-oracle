@@ -191,3 +191,12 @@ address, caption, em {
     bottom: 0;
     text-align: center;
 }
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    #wrap { min-width: 0 !important; }
+
+    .inner { width: 100% !important; padding-left: 12px; padding-right: 12px; }
+
+    #footer .inner { width: 100% !important; padding-left: 12px; padding-right: 12px; }
+}

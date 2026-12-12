@@ -17433,3 +17433,74 @@ caption {
     border: none;
     border-top: 1px solid #e1e5e8;
 }
+
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    body {
+        min-width: 0 !important;
+        overflow-x: hidden;
+    }
+    #wrap {
+        width: 100% !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box;
+    }
+    .side-navigation {
+        display: none !important;
+    }
+    #container,
+    .container {
+        display: block !important;
+        float: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 12px 16px 40px !important;
+        box-sizing: border-box;
+    }
+    #content,
+    #container #content {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+    .viewContWrap {
+        padding: 16px !important;
+        box-sizing: border-box;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+    .viewContWrap .contBox .cont img,
+    .viewContWrap img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+    .attach-box {
+        flex-direction: column;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+    .attach-box .thumb-img-area {
+        width: 100% !important;
+        height: auto !important;
+    }
+    img {
+        max-width: 100% !important;
+        height: auto;
+    }
+    table {
+        width: 100% !important;
+        table-layout: auto;
+    }
+}
+
+/* ===== 모바일 소형 (≤480px) ===== */
+@media (max-width: 480px) {
+    #container,
+    .container {
+        padding: 8px 12px 32px !important;
+    }
+    .viewContWrap {
+        padding: 12px !important;
+    }
+}

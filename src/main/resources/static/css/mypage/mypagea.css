@@ -2040,3 +2040,296 @@ article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, 
     background-image: none;
 }
 
+
+
+/* ===== 모바일 (≤768px) ===== */
+@media screen and (max-width: 768px) {
+
+    /* --- 컨테이너/레이아웃 --- */
+    #wrap {
+        margin-top: 0 !important;
+    }
+
+    #container,
+    .container {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 0 !important;
+        overflow-x: hidden;
+    }
+
+    #secMtu #container {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* flex container to allow order reordering */
+    #secMtu #container {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* --- 사이드바 → 가로 스크롤 탑 네비 --- */
+    .secLnb {
+        order: -1;
+        width: 100% !important;
+        float: none !important;
+        display: flex !important;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        border: none;
+        border-bottom: 1px solid #dce1eb;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .secLnb::-webkit-scrollbar { display: none; }
+
+    .secLnb .lnbGroup {
+        display: inline-flex !important;
+        flex-shrink: 0;
+        padding: 0 !important;
+        border-top: none !important;
+    }
+
+    .secLnb .lnbTit {
+        display: none !important;
+    }
+
+    .secLnb .lnbGroup ul {
+        display: flex;
+        flex-direction: row;
+        gap: 0;
+        margin: 0;
+    }
+
+    .secLnb .lnbGroup li {
+        white-space: nowrap;
+        font-size: 13px !important;
+    }
+
+    .secLnb .lnbGroup a {
+        display: block;
+        padding: 10px 14px !important;
+        white-space: nowrap;
+    }
+
+    /* --- 메인 컨텐츠 --- */
+    .content {
+        width: 100% !important;
+        float: none !important;
+        box-sizing: border-box;
+    }
+
+    .my-content,
+    .my-content-banner {
+        width: 100% !important;
+        float: none !important;
+        box-sizing: border-box;
+        margin-bottom: 8px !important;
+    }
+
+    /* --- 프로필 카드 --- */
+    .my-content .my-content-top {
+        padding: 16px !important;
+    }
+
+    .my-content .my-profile-wrap {
+        float: none !important;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .my-status-wrap {
+        padding-left: 0 !important;
+        margin-top: 12px;
+    }
+
+    .user-status-title h1 {
+        font-size: 18px !important;
+        line-height: 24px !important;
+    }
+
+    .my-status-wrap .my-status-box {
+        margin: 10px 0 !important;
+        padding: 12px !important;
+        font-size: 13px !important;
+    }
+
+    .my-status-wrap .my-status-list .expand .expand-list li {
+        font-size: 11px !important;
+    }
+
+    /* --- AI 추천 카드 그리드 --- */
+    .ai-onepick-list {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* --- 콘텐츠 카드 (topContent) --- */
+    .topContent,
+    .contWrap {
+        margin: 0 0 8px !important;
+        padding: 0 12px 20px !important;
+        border-left: none !important;
+        border-right: none !important;
+    }
+
+    .topContent_onepick.topContent .topHdWrap {
+        margin: 16px 0 10px !important;
+    }
+
+    .topHdWrap {
+        margin: 10px 0 !important;
+    }
+
+    /* --- 랭크 리스트 (5열 → 2열) --- */
+    .topContent .rankList li {
+        width: 50% !important;
+        height: auto !important;
+        min-height: 100px;
+    }
+
+    /* --- QnA 리스트 (3열 → 1열) --- */
+    .qna-content .qna-list-wrap li {
+        width: 100% !important;
+        float: none !important;
+        height: auto !important;
+        min-height: 90px;
+        border-right: none !important;
+        border-bottom: 1px solid #eeeef0;
+    }
+
+    /* --- 탭 (가로 스크롤) --- */
+    .mtuHome .mtuTab ul {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+    }
+    .mtuHome .mtuTab ul::-webkit-scrollbar { display: none; }
+
+    .mtuHome .mtuTab li {
+        min-width: 80px;
+        flex-shrink: 0;
+    }
+
+    .mtuTab li {
+        width: auto !important;
+        min-width: 70px;
+    }
+
+    /* --- AI 추천 리스트 아이템 (가로 → 세로) --- */
+    .ai-recommendations-list ul li,
+    .smartmatch-percentage ul li {
+        flex-direction: column !important;
+        padding: 16px !important;
+        gap: 10px;
+    }
+
+    .ai-recommendations-list .recruit-content,
+    .smartmatch-percentage .recruit-content {
+        padding-left: 0 !important;
+        border-left: none !important;
+    }
+
+    .ai-recommendations-list .recruit-apply,
+    .smartmatch-percentage .recruit-apply {
+        width: 100% !important;
+        flex: none !important;
+    }
+
+    /* --- 슬라이더 화살표 접근성 크기 --- */
+    .topContent .celebrate-btn {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    /* --- 체험 공고 슬라이더 여백 --- */
+    .celebrate_my {
+        margin: 0 12px !important;
+    }
+
+    /* --- 모달 --- */
+    .mtuPopup {
+        width: 90% !important;
+        left: 5% !important;
+        margin-left: 0 !important;
+    }
+
+    .mtuPopup > .lyHd {
+        padding: 24px 20px 10px !important;
+        font-size: 22px !important;
+    }
+
+    .mtuPopup > .lyCnt {
+        padding: 0 20px !important;
+    }
+}
+
+/* ===== 소형 모바일 (≤480px) ===== */
+@media screen and (max-width: 480px) {
+
+    .user-status-title h1 {
+        font-size: 16px !important;
+    }
+
+    .my-status-wrap .my-status-box {
+        font-size: 12px !important;
+    }
+
+    /* 랭크 리스트 2열 유지 (충분히 작음) */
+    .topContent .rankList li {
+        width: 50% !important;
+    }
+
+    .qna-content .qna-list-wrap li .list-tit {
+        font-size: 14px !important;
+    }
+
+    .mtuTab li a {
+        font-size: 13px !important;
+    }
+
+    /* celebrate swiper 슬라이드 텍스트 */
+    .celebrate_my .swiper-slide .infoCol .tit {
+        font-size: 14px !important;
+    }
+}
+
+
+/* ===== 모바일 추가 (≤768px) — jkNavArea 클리핑 ===== */
+@media screen and (max-width: 768px) {
+    .jkNavArea,
+    .dev-jkNavArea {
+        overflow-x: hidden !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+
+/* ===== 모바일 추가 2 (≤768px) — body/container 오버플로우 방지 ===== */
+@media screen and (max-width: 768px) {
+    html, body {
+        overflow-x: hidden;
+        max-width: 100vw;
+    }
+
+    #secMtu #container {
+        overflow-x: hidden !important;
+    }
+}
+
+/* 모바일: 떠 있는 안내 말풍선이 프로필 사진·AI 원픽 카드를 가려서 숨김 */
+@media (max-width: 768px) {
+    .my-status-wrap .tip,
+    .topContent_onepick .banish-tooltip {
+        display: none !important;
+    }
+}

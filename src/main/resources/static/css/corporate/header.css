@@ -671,3 +671,119 @@ address, caption, em {
     /* text-overflow: ellipsis; */
     /* line-height: inherit; */
 }
+
+
+/* ===== 모바일 (≤768px) ===== */
+@media (max-width: 768px) {
+    #wrap { min-width: 0 !important; }
+
+    .inner {
+        width: 100% !important;
+        max-width: 100%;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    /* 헤더 내부 패딩 */
+    .corporate-header > .inner {
+        padding-left: 12px;
+        padding-right: 12px;
+        padding-top: 14px;
+    }
+
+    /* 로고/탑메뉴 행 */
+    .corporate-header .top-menu { overflow: hidden; }
+    .corporate-header .top-menu h1 a { width: 90px; height: 48px; }
+
+    /* 내비게이션: 가로 스크롤 */
+    .corporate-header .navigation {
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        overflow-x: auto;
+        overflow-y: visible;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .corporate-header .navigation::-webkit-scrollbar { display: none; }
+
+    .corporate-header .navigation .left-menu {
+        float: none;
+        flex-shrink: 0;
+    }
+    .corporate-header .navigation .left-menu-list { white-space: nowrap; }
+    .corporate-header .navigation .left-menu-list > li { float: left; }
+    .corporate-header .navigation .left-menu-list > li > a {
+        font-size: 13px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    .corporate-header .navigation .left-menu-list > li:first-child > a { padding-left: 0; }
+
+    /* 오른쪽 메뉴: 플렉스 오른쪽 */
+    .corporate-header .navigation .right-menu {
+        float: none;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+    .corporate-header .navigation .right-menu-list > li { float: left; }
+    .corporate-header .navigation .right-menu-list > li > a {
+        font-size: 13px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    /* 알림 드롭다운 위치 보정 */
+    .notification .notification-menu {
+        left: auto;
+        right: -12px;
+        width: 92vw;
+        max-width: 338px;
+    }
+
+    /* 기업명 말줄임 */
+    .corporate-header .navigation .right-menu-list > li > .top-menu-modal-button {
+        max-width: 120px;
+    }
+
+    /* 전체 메뉴 모달 */
+    .corporate-header .all-menu-modal,
+    .corporate-header .sub-nav-bg {
+        top: auto;
+        left: 0;
+        width: 100%;
+    }
+    .corporate-header .all-menu-modal .inner {
+        width: 100% !important;
+        height: auto !important;
+        overflow-y: auto;
+        padding-bottom: 20px;
+    }
+    .corporate-header .all-menu-modal .category {
+        float: none;
+        width: 100%;
+        margin-left: 0 !important;
+        margin-top: 16px;
+    }
+    .corporate-header .all-menu-modal .write-button {
+        position: static;
+        display: block;
+        width: 100%;
+        margin-top: 20px;
+        border-radius: 8px;
+    }
+
+    /* 서브 nav 미니모달 */
+    .corporate-header .sub-nav { width: 160px; }
+
+    /* 상단 공지 */
+    .top-notice-section .inner { padding: 0 12px; }
+    .top-notice-section .notice-box .swiper-slide a .title { max-width: 90%; }
+}
+
+
+/* ===== 모바일 overflow-x 패치 (≤768px) ===== */
+@media (max-width: 768px) {
+    html, body { overflow-x: hidden; }
+    #wrap { overflow-x: hidden; }
+}
