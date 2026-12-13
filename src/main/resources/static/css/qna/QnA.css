@@ -3219,3 +3219,41 @@ h1, h2, h3, h4, h5, h6 {
         overflow-x: hidden !important;
     }
 }
+
+/* 모바일: 인기글 5칸이 한 줄에 끼어 제목이 잘림 → 넓은 카드를 가로로 넘겨 보기 */
+@media (max-width: 768px) {
+    .popularList ul {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+    }
+    .popularList ul::-webkit-scrollbar { display: none; }
+    .popularList li {
+        float: none;
+        flex: 0 0 72%;
+        width: auto;
+        margin-right: 0;
+        scroll-snap-align: start;
+    }
+    .popularList li > a {
+        height: auto;
+        padding: 16px;
+    }
+    /* PC는 절대 위치(카드 하단 고정)라 높이가 자동이면 태그 줄과 겹침 → 흐름 배치 */
+    .popularList .popular-cell-box {
+        position: static;
+        margin-top: 10px;
+    }
+    .popularList .popular-cell-box .cell:first-child:before {
+        display: none;
+    }
+    .popularList .popular-cell-box .cell:before {
+        margin: 0 8px;
+    }
+    .popularList .popular-info {
+        margin-top: 6px;
+    }
+}
