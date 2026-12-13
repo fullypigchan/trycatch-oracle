@@ -4,6 +4,7 @@ import com.app.trycatch.dto.alarm.CorpAlramDTO;
 import com.app.trycatch.repository.alarm.CorporateAlramDAO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -14,10 +15,12 @@ import java.util.List;
 public class CorporateAlramService {
     private final CorporateAlramDAO corporateAlramDAO;
 
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<CorpAlramDTO> list(Long corpId) {
         return corporateAlramDAO.findAllByCorpId(corpId);
     }
 
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public boolean hasUnread(Long corpId) {
         return corporateAlramDAO.findUnreadCountByCorpId(corpId) > 0;
     }

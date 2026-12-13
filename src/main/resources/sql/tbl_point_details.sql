@@ -14,5 +14,7 @@ create table tbl_point_details
     cancelled_datetime     datetime null comment '구매 취소 시각',
     created_datetime       datetime default current_timestamp,
     updated_datetime       datetime default current_timestamp,
-    constraint fk_point_details_member foreign key (individual_member_id) references tbl_individual_member (id)
+    constraint fk_point_details_member foreign key (individual_member_id) references tbl_individual_member (id),
+    unique key uk_point_details_receipt (payment_receipt_id, point_type),
+    unique key uk_point_details_order (payment_order_id, point_type)
 );

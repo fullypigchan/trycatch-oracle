@@ -46,6 +46,12 @@
         where experience_program_id = #{programId}
     </select>
 
+    <select id="selectById" resultType="ApplyDTO">
+        select id, experience_program_id, member_id, apply_status, created_datetime, updated_datetime
+        from tbl_apply
+        where id = #{id}
+    </select>
+
     <update id="updateStatus">
         update tbl_apply
         set apply_status = #{applyStatus},

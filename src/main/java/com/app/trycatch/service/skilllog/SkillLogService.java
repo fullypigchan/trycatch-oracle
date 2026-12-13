@@ -22,6 +22,7 @@ import com.app.trycatch.util.DateUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -29,8 +30,10 @@ import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -99,6 +102,7 @@ public class SkillLogService {
     }
 
 //    - 최근 공고
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public ExperienceProgramWithPagingDTO recentExperienceLogs(Long id, int page, Search search) {
         ExperienceProgramWithPagingDTO experienceProgramWithPagingDTO = new ExperienceProgramWithPagingDTO();
         Criteria criteria = new Criteria(page, experienceProgramDAO.findTotalByMemberIdOfChallenger(search, id));
@@ -122,11 +126,13 @@ public class SkillLogService {
     }
 
 //    aside
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public SkillLogAsideDTO aside(Long id) {
         return skillLogDAO.findProfileByMemberId(id);
     }
 
 //    목록
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public SkillLogWithPagingDTO list(int page, Search search) {
         SkillLogWithPagingDTO skillLogWithPagingDTO = new SkillLogWithPagingDTO();
         Criteria criteria = new Criteria(page, skillLogDAO.findTotal(search));
@@ -140,11 +146,16 @@ public class SkillLogService {
             skillLogs.remove(skillLogs.size() - 1);
         }
 
+//        태그·파일을 글마다 조회하던 N+1 → IN 쿼리 2번으로 묶음
+        List<Long> skillLogIds = skillLogs.stream().map(SkillLogDTO::getId).collect(Collectors.toList());
+        Map<Long, List<TagDTO>> tagsBySkillLogId = findTagsBySkillLogIds(skillLogIds);
+        Map<Long, List<SkillLogFileDTO>> filesBySkillLogId = skillLogFileDAO.findAllBySkillLogIds(skillLogIds)
+                .stream().collect(Collectors.groupingBy(SkillLogFileDTO::getSkillLogId));
+
         skillLogs.forEach((skillLogDTO) -> {
             skillLogDTO.setCreatedDatetime(DateUtils.toRelativeTime(skillLogDTO.getCreatedDatetime()));
-            skillLogDTO.setTags(tagDAO.findAllBySkillLogId(skillLogDTO.getId())
-                    .stream().map((tagVO) -> toTagDTO(tagVO)).collect(Collectors.toList()));
-            skillLogDTO.setSkillLogFiles(skillLogFileDAO.findAllBySkillLogId(skillLogDTO.getId()));
+            skillLogDTO.setTags(tagsBySkillLogId.getOrDefault(skillLogDTO.getId(), new ArrayList<>()));
+            skillLogDTO.setSkillLogFiles(filesBySkillLogId.getOrDefault(skillLogDTO.getId(), new ArrayList<>()));
         });
         skillLogWithPagingDTO.setSkillLogs(skillLogs);
 
@@ -152,6 +163,7 @@ public class SkillLogService {
     }
 
 //    내 글 목록
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public SkillLogWithPagingDTO myList(int page, Search search, Long memberId) {
         SkillLogWithPagingDTO skillLogWithPagingDTO = new SkillLogWithPagingDTO();
         int totalCount = skillLogDAO.findTotalByMemberId(memberId);
@@ -166,12 +178,15 @@ public class SkillLogService {
             skillLogs.remove(skillLogs.size() - 1);
         }
 
+//        태그를 글마다 조회하던 N+1 → IN 쿼리 1번으로 묶음
+        Map<Long, List<TagDTO>> tagsBySkillLogId = findTagsBySkillLogIds(
+                skillLogs.stream().map(SkillLogDTO::getId).collect(Collectors.toList()));
+
         skillLogs.forEach((skillLogDTO) -> {
 //            작성일
             skillLogDTO.setCreatedDatetime(DateUtils.toRelativeTime(skillLogDTO.getCreatedDatetime()));
 //            태그
-            skillLogDTO.setTags(tagDAO.findAllBySkillLogId(skillLogDTO.getId())
-                    .stream().map((tagVO) -> toTagDTO(tagVO)).collect(Collectors.toList()));
+            skillLogDTO.setTags(tagsBySkillLogId.getOrDefault(skillLogDTO.getId(), new ArrayList<>()));
         });
         skillLogWithPagingDTO.setSkillLogs(skillLogs);
 
@@ -179,6 +194,7 @@ public class SkillLogService {
     }
 
 //    작성자 본인 여부
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public boolean isWriter(Long id, Long memberId) {
         if (id == null || memberId == null) return false;
         return skillLogDAO.findById(id).map(skillLog -> memberId.equals(skillLog.getMemberId())).orElse(false);
@@ -321,6 +337,13 @@ public class SkillLogService {
 
 //        게시글 삭제
         skillLogDAO.setSkillLogStatus(id);
+    }
+
+//    여러 글의 태그를 한 번에 조회해 글 id별로 묶음 (글 안의 순서는 쿼리 순서 유지)
+    private Map<Long, List<TagDTO>> findTagsBySkillLogIds(List<Long> skillLogIds) {
+        return tagDAO.findAllBySkillLogIds(skillLogIds).stream()
+                .map(this::toTagDTO)
+                .collect(Collectors.groupingBy(TagDTO::getSkillLogId));
     }
 
     public TagDTO toTagDTO(TagVO tagVO) {

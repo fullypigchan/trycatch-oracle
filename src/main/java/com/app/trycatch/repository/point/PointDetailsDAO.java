@@ -35,6 +35,11 @@ public class PointDetailsDAO {
         return pointDetailsMapper.selectEarnCountByPaymentOrderId(paymentOrderId);
     }
 
+    // 동일 영수증 번호 충전 건수 조회
+    public int findEarnCountByPaymentReceiptId(String paymentReceiptId) {
+        return pointDetailsMapper.selectEarnCountByPaymentReceiptId(paymentReceiptId);
+    }
+
     // 개인회원 보유 포인트 증감
     public int setIndividualMemberPointDelta(Long individualMemberId, int delta) {
         return pointDetailsMapper.updateIndividualMemberPointByDelta(individualMemberId, delta);

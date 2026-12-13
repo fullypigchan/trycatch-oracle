@@ -339,7 +339,24 @@ public class CorporateController {
     @ResponseBody
     public Map<String, Object> rejectApplicants(@RequestBody List<Long> applyIds) {
         if (notCorpMember()) return Map.of("success", false, "message", "기업회원만 접근할 수 있습니다.");
-        corporateService.rejectApplicants(applyIds);
+        try {
+            corporateService.rejectApplicants(applyIds, getCorpId());
+        } catch (IllegalArgumentException e) {
+            return Map.of("success", false, "message", "처리할 수 없는 지원자가 포함되어 있습니다.");
+        }
+        return Map.of("success", true);
+    }
+
+    /** 서류 합격 → 참여자로 전환 */
+    @PostMapping("/applicant/accept")
+    @ResponseBody
+    public Map<String, Object> acceptApplicants(@RequestBody List<Long> applyIds) {
+        if (notCorpMember()) return Map.of("success", false, "message", "기업회원만 접근할 수 있습니다.");
+        try {
+            corporateService.acceptApplicants(applyIds, getCorpId());
+        } catch (IllegalArgumentException e) {
+            return Map.of("success", false, "message", "처리할 수 없는 지원자가 포함되어 있습니다.");
+        }
         return Map.of("success", true);
     }
 
@@ -347,7 +364,11 @@ public class CorporateController {
     @ResponseBody
     public Map<String, Object> promote(@RequestParam Long participantId) {
         if (notCorpMember()) return Map.of("success", false, "message", "기업회원만 접근할 수 있습니다.");
-        corporateService.updateParticipantStatus(participantId, getMemberId(), "completed");
+        try {
+            corporateService.updateParticipantStatus(participantId, getCorpId(), "completed");
+        } catch (IllegalArgumentException e) {
+            return Map.of("success", false, "message", "처리할 수 없는 참여자입니다.");
+        }
         return Map.of("success", true);
     }
 
@@ -356,7 +377,11 @@ public class CorporateController {
     public Map<String, Object> reject(@RequestParam Long participantId,
                                       @RequestParam String feedback) {
         if (notCorpMember()) return Map.of("success", false, "message", "기업회원만 접근할 수 있습니다.");
-        corporateService.rejectParticipant(participantId, getMemberId(), feedback);
+        try {
+            corporateService.rejectParticipant(participantId, getCorpId(), feedback);
+        } catch (IllegalArgumentException e) {
+            return Map.of("success", false, "message", "처리할 수 없는 참여자입니다.");
+        }
         return Map.of("success", true);
     }
 
@@ -364,7 +389,11 @@ public class CorporateController {
     @ResponseBody
     public Map<String, Object> withdraw(@RequestParam Long participantId) {
         if (notCorpMember()) return Map.of("success", false, "message", "기업회원만 접근할 수 있습니다.");
-        corporateService.updateParticipantStatus(participantId, getMemberId(), "out_of_process");
+        try {
+            corporateService.updateParticipantStatus(participantId, getCorpId(), "out_of_process");
+        } catch (IllegalArgumentException e) {
+            return Map.of("success", false, "message", "처리할 수 없는 참여자입니다.");
+        }
         return Map.of("success", true);
     }
 }

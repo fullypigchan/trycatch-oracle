@@ -40,6 +40,9 @@ import com.app.trycatch.repository.member.MemberDAO;
 import com.app.trycatch.repository.qna.QnaDAO;
 import com.app.trycatch.repository.skilllog.SkillLogDAO;
 import com.app.trycatch.dto.skilllog.SkillLogDTO;
+import com.app.trycatch.common.enumeration.experience.ApplyStatus;
+import com.app.trycatch.dto.alarm.AlramDTO;
+import com.app.trycatch.service.Alarm.IndividualAlramService;
 import com.app.trycatch.service.mail.MailService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -82,6 +85,7 @@ public class CorporateService {
     private final FeedbackDAO feedbackDAO;
     private final SkillLogDAO skillLogDAO;
     private final MailService mailService;
+    private final IndividualAlramService individualAlramService;
 
     // ── 기업회원 여부 확인 ──────────────────────────────────────────────
 
@@ -453,22 +457,44 @@ public class CorporateService {
         return new ParticipantWithPagingDTO(list, criteria, hasMore, statusCounts);
     }
 
-    /** 참여자 상태 변경 (승급 = completed, 중도탈락 = out_of_process) */
+    /** 참여자 상태 변경 (승급 = completed, 중도탈락 = out_of_process) — 내 기업 프로그램의 참여자만 */
     public void updateParticipantStatus(Long applyId, Long corpId, String newStatus) {
-        challengerDAO.save(applyId);
+        requireMyParticipant(applyId, corpId);
         challengerDAO.setStatus(applyId, newStatus);
+        // 승급(활동 완료) 시 지원 상태도 activity_done 으로 맞춘다 (마이페이지 '참여완료' 표시 기준)
+        if ("completed".equals(newStatus)) applyDAO.setStatus(applyId, "activity_done");
     }
 
-    /** 참여자 탈락 처리 + 피드백 저장 */
+    /** 참여자 탈락 처리 + 피드백 저장 — 내 기업 프로그램의 참여자만 */
     public void rejectParticipant(Long applyId, Long corpId, String feedback) {
-        challengerDAO.save(applyId);
+        Long challengerId = requireMyParticipant(applyId, corpId);
         challengerDAO.setStatus(applyId, "step_failed");
 
-        Long challengerId = challengerDAO.findIdByApplyId(applyId);
         FeedbackDTO feedbackDTO = new FeedbackDTO();
         feedbackDTO.setId(challengerId);
         feedbackDTO.setFeedbackContent(feedback);
         feedbackDAO.save(feedbackDTO);
+    }
+
+    /** 지원이 내 기업 프로그램 소속이고 참여자(tbl_challenger)이면 challenger id 반환, 아니면 예외 */
+    private Long requireMyParticipant(Long applyId, Long corpId) {
+        requireMyApply(applyId, corpId);
+        Long challengerId = challengerDAO.findIdByApplyId(applyId);
+        if (challengerId == null) throw new IllegalArgumentException("참여자가 아닙니다. applyId=" + applyId);
+        return challengerId;
+    }
+
+    /** 지원이 존재하고 corpId 기업의 프로그램 소속인지 확인 */
+    private ApplyDTO requireMyApply(Long applyId, Long corpId) {
+        ApplyDTO apply = applyDAO.findById(applyId)
+                .orElseThrow(() -> new IllegalArgumentException("지원 내역을 찾을 수 없습니다. id=" + applyId));
+        Long ownerCorpId = experienceProgramDAO.findById(apply.getExperienceProgramId())
+                .map(ExperienceProgramDTO::getCorpId)
+                .orElse(null);
+        if (corpId == null || !corpId.equals(ownerCorpId)) {
+            throw new IllegalArgumentException("다른 기업의 지원 내역입니다. id=" + applyId);
+        }
+        return apply;
     }
 
     // ── 복리후생 조회 ──────────────────────────────────────────────────
@@ -512,9 +538,40 @@ public class CorporateService {
         return new ApplicantWithPagingDTO(list, criteria, hasMore, statusCounts);
     }
 
-    /** 지원자 반려 처리 (체크된 ID 배열) */
-    public void rejectApplicants(List<Long> applyIds) {
-        applyIds.forEach(id -> applyDAO.setStatus(id, "document_fail"));
+    /** 지원자 반려 처리 (체크된 ID 배열) — 내 기업 프로그램의 '지원완료' 상태만, 하나라도 남의 것이면 전체 롤백 */
+    public void rejectApplicants(List<Long> applyIds, Long corpId) {
+        changeApplicantStatus(applyIds, corpId, "document_fail");
+    }
+
+    /** 서류 합격 처리 → 참여자(tbl_challenger, in_progress) 생성. 내 기업 프로그램의 '지원완료' 상태만 */
+    public void acceptApplicants(List<Long> applyIds, Long corpId) {
+        changeApplicantStatus(applyIds, corpId, "document_pass");
+    }
+
+    private void changeApplicantStatus(List<Long> applyIds, Long corpId, String newStatus) {
+        if (applyIds == null) return;
+        for (Long applyId : applyIds.stream().distinct().toList()) {
+            ApplyDTO apply = requireMyApply(applyId, corpId);
+            if (apply.getApplyStatus() != ApplyStatus.APPLIED) continue; // 이미 처리된 지원은 건너뜀
+
+            applyDAO.setStatus(applyId, newStatus);
+            if ("document_pass".equals(newStatus)) challengerDAO.save(applyId);
+            notifyApplyStatus(apply, newStatus);
+        }
+    }
+
+    /** 개인회원에게 지원 현황 알림 (기존 experience_apply 알림 형식: 내용 = 상태 코드) */
+    private void notifyApplyStatus(ApplyDTO apply, String newStatus) {
+        String title = experienceProgramDAO.findById(apply.getExperienceProgramId())
+                .map(ExperienceProgramDTO::getExperienceProgramTitle)
+                .orElse("체험 프로그램");
+        AlramDTO alramDTO = new AlramDTO();
+        alramDTO.setMemberId(apply.getMemberId());
+        alramDTO.setNotificationType("experience_apply");
+        alramDTO.setNotificationTitle("[" + title + "] 지원 현황이 업데이트됐어요");
+        alramDTO.setNotificationContent(newStatus);
+        alramDTO.setExperienceProgramId(apply.getExperienceProgramId());
+        individualAlramService.saveNotification(alramDTO);
     }
 
     // ── 내부 헬퍼 ────────────────────────────────────────────────────

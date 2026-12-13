@@ -75,6 +75,13 @@
           and payment_order_id = #{paymentOrderId}
     </select>
 
+    <select id="selectEarnCountByPaymentReceiptId" resultType="int">
+        select count(*)
+        from tbl_point_details
+        where point_type = 'earn'
+          and payment_receipt_id = #{paymentReceiptId}
+    </select>
+
     <update id="updateIndividualMemberPointByDelta">
         update tbl_individual_member
         set individual_member_point = individual_member_point + #{delta}

@@ -2,6 +2,8 @@
 # 로컬: bash ~/Desktop/gb/trycatch-ai/run-spring-local.sh / 서버: docker compose env_file
 server:
   port: ${PORT:10000}
+  # Caddy(X-Forwarded-For) 뒤에서 request.getRemoteAddr() = 실제 클라이언트 IP (AI 상담봇 IP 제한에 필요)
+  forward-headers-strategy: native
   servlet:
     session:
       tracking-modes: cookie
@@ -11,13 +13,27 @@ spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     # TiDB Cloud Starter (MySQL 호환, TLS 필수)
-    url: jdbc:mysql://${TIDB_HOST}:${TIDB_PORT:4000}/${TIDB_DB:trycatch}?sslMode=VERIFY_IDENTITY&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Seoul
+    url: jdbc:mysql://${TIDB_HOST}:${TIDB_PORT:4000}/${TIDB_DB:trycatch}?sslMode=VERIFY_IDENTITY&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Seoul&useLocalSessionState=true&useLocalTransactionState=true&cacheServerConfiguration=true&cachePrepStmts=true&prepStmtCacheSize=250&prepStmtCacheSqlLimit=2048&cacheResultSetMetadata=true&maintainTimeStats=false
+    # 위 추가 파라미터: DB(도쿄)까지 왕복 ~120ms라 불필요한 왕복 제거가 핵심
+    #  useLocalSessionState/useLocalTransactionState: autocommit·격리수준 조회/불필요한 commit·rollback을 서버에 보내지 않음
+    #  cacheServerConfiguration: 새 커넥션마다 SHOW VARIABLES 생략 / cachePrepStmts 등: 클라이언트 측 CPU 절약
     username: ${TIDB_USER}
     password: ${TIDB_PASSWORD}
     hikari:
       maximum-pool-size: 5
+      minimum-idle: 5          # 고정 크기 풀: 새 TLS 커넥션 생성(~1초)을 요청 경로에서 피함
+      keepalive-time: 60000    # 유휴 커넥션을 1분마다 핑 → 서버리스 TiDB가 끊기 전에 감지·교체
       max-lifetime: 240000   # 서버리스 TiDB가 유휴 연결을 끊기 전에 교체
       connection-init-sql: "SET time_zone = '+09:00'"   # TiDB 세션 기본값이 UTC → NOW()/current_timestamp가 9시간 느리게 저장되던 문제
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          # 정적 파일(/css /js 등): 1시간 캐시, 이후엔 Last-Modified로 304 재검증.
+          # 템플릿이 href="/css/.." 평문 경로라(해시 버전 없음) 길게 잡으면 배포 후 옛 CSS/JS가 남는다.
+          # 폰트·이미지는 config/StaticResourceCacheConfig에서 더 길게.
+          max-age: 1h
+          cache-public: true
   servlet:
     multipart:
       enabled: true
@@ -46,3 +62,9 @@ mybatis:
 message:
   api-key: ${SOLAPI_API_KEY:}
   api-secret-key: ${SOLAPI_API_SECRET:}
+
+# Bootpay 서버 측 영수증 검증 (선택). 둘 다 설정되면 별 충전 시 Bootpay REST API로 결제 완료·금액을 확인한다.
+# REST용 application id(웹 JS용과 다름)와 private key — 부트페이 관리자 > 결제연동 > 연동 키에서 확인
+bootpay:
+  rest-application-id: ${BOOTPAY_REST_APPLICATION_ID:}
+  private-key: ${BOOTPAY_PRIVATE_KEY:}

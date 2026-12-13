@@ -8,6 +8,7 @@ import com.app.trycatch.mapper.skilllog.SkillLogMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Repository
@@ -23,6 +24,12 @@ public class SkillLogFileDAO {
 //    목록
     public List<SkillLogFileDTO> findAllBySkillLogId(Long id) {
         return skillLogFileMapper.selectAllBySkillLogId(id);
+    }
+
+//    여러 글의 파일 (빈 목록이면 쿼리 생략)
+    public List<SkillLogFileDTO> findAllBySkillLogIds(List<Long> skillLogIds) {
+        if (skillLogIds == null || skillLogIds.isEmpty()) return new ArrayList<>();
+        return skillLogFileMapper.selectAllBySkillLogIds(skillLogIds);
     }
 
 //    삭제

@@ -6,6 +6,8 @@ import com.app.trycatch.dto.ai.AiRecommendDTO;
 import com.app.trycatch.dto.member.IndividualMemberDTO;
 import com.app.trycatch.dto.member.MemberDTO;
 import com.app.trycatch.service.ai.AiClient;
+import com.app.trycatch.service.ai.AiRateLimiter;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -28,6 +30,7 @@ public class AiApiController {
     private static final int MAX_HISTORY = 10;
 
     private final AiClient aiClient;
+    private final AiRateLimiter aiRateLimiter;
     private final HttpSession session;
 
     /** 마이페이지 원픽 공고 AI 추천 (개인회원 로그인 필요). 실패 시 204 → 화면은 기존 인기 공고 유지 */
@@ -41,14 +44,16 @@ public class AiApiController {
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
-    /** 체험 공고 상담봇 (비로그인 허용, 세션당 시간당 20회) */
+    /** 체험 공고 상담봇 (비로그인 허용, 세션·IP당 시간당 20회 + 전체 시간당 300회) */
     @PostMapping("/chat")
-    public ResponseEntity<AiChatResponseDTO> chat(@RequestBody AiChatRequestDTO request) {
+    public ResponseEntity<AiChatResponseDTO> chat(@RequestBody AiChatRequestDTO request, HttpServletRequest httpRequest) {
         String question = request.question() == null ? "" : request.question().strip();
         if (question.isEmpty() || question.length() > MAX_QUESTION_LENGTH) {
             return ResponseEntity.badRequest().build();
         }
-        if (!tryAcquireChatQuota()) {
+        // getRemoteAddr(): server.forward-headers-strategy=native(SERVER_FORWARD_HEADERS_STRATEGY) 설정 시
+        // Caddy가 넣은 X-Forwarded-For 기준 실제 클라이언트 IP. 세션 쿠키 없이 호출해도 IP·전체 한도로 막힌다.
+        if (!tryAcquireChatQuota() || !aiRateLimiter.tryAcquire(httpRequest.getRemoteAddr())) {
             return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
                     .body(new AiChatResponseDTO("질문이 많아 잠시 쉬어갈게요. 1시간 뒤에 다시 물어봐 주세요.", List.of()));
         }

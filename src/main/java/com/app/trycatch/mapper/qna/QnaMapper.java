@@ -6,6 +6,7 @@ import com.app.trycatch.dto.qna.CorpNameKeywordDTO;
 import com.app.trycatch.dto.qna.QnaDTO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
@@ -22,6 +23,9 @@ public interface QnaMapper {
     void updateFileId(@Param("id") Long id, @Param("fileId") Long fileId);
     Long selectMemberIdById(Long id);
     List<CorpNameKeywordDTO> selectCorpByKeyword(String keyword);
+    // 배너/사이드바용: 60초 TTL 캐시 (config/CacheConfig)
+    @Cacheable(cacheNames = "qnaTopByViewCount")
     List<QnaDTO> selectTopByViewCount(@Param("limit") int limit);
+    @Cacheable(cacheNames = "qnaLatest")
     List<QnaDTO> selectLatest(@Param("limit") int limit);
 }

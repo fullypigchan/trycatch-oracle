@@ -8,6 +8,8 @@ import com.app.trycatch.service.skilllog.SkillLogCommentService;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -17,11 +19,24 @@ import org.springframework.web.multipart.MultipartFile;
 @Slf4j
 public class SkillLogCommentAPIController {
     private final SkillLogCommentService skillLogCommentService;
+    private final HttpSession session;
+
+    /** 세션의 로그인 회원 ID (클라이언트가 보낸 memberId는 신뢰하지 않는다) */
+    private Long getLoginMemberId() {
+        Object member = session.getAttribute("member");
+        if (member instanceof IndividualMemberDTO individual) return individual.getId();
+        if (member instanceof MemberDTO m) return m.getId();
+        return null;
+    }
 
 //    추가
     @PostMapping("write")
-    public void write(SkillLogCommentDTO skillLogCommentDTO, @RequestParam(value = "file", required = false) MultipartFile multipartFile){
+    public ResponseEntity<Void> write(SkillLogCommentDTO skillLogCommentDTO, @RequestParam(value = "file", required = false) MultipartFile multipartFile){
+        Long memberId = getLoginMemberId();
+        if (memberId == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        skillLogCommentDTO.setMemberId(memberId);
         skillLogCommentService.write(skillLogCommentDTO, multipartFile);
+        return ResponseEntity.ok().build();
     }
 
 //    목록
@@ -36,19 +51,32 @@ public class SkillLogCommentAPIController {
 
 //    수정
     @PutMapping("{id}")
-    public void update(SkillLogCommentDTO skillLogCommentDTO, @RequestParam(value = "file", required = false) MultipartFile multipartFile){
+    public ResponseEntity<Void> update(@PathVariable Long id, SkillLogCommentDTO skillLogCommentDTO, @RequestParam(value = "file", required = false) MultipartFile multipartFile){
+        Long memberId = getLoginMemberId();
+        if (memberId == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        if (!skillLogCommentService.isOwner(id, memberId)) return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        skillLogCommentDTO.setId(id);
+        skillLogCommentDTO.setMemberId(memberId);
         skillLogCommentService.update(skillLogCommentDTO, multipartFile);
+        return ResponseEntity.ok().build();
     }
 
 //    삭제
     @DeleteMapping("{skillLogCommentId}")
-    public void delete(@PathVariable Long skillLogCommentId){
+    public ResponseEntity<Void> delete(@PathVariable Long skillLogCommentId){
+        Long memberId = getLoginMemberId();
+        if (memberId == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        if (!skillLogCommentService.isOwner(skillLogCommentId, memberId)) return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         skillLogCommentService.delete(skillLogCommentId);
+        return ResponseEntity.ok().build();
     }
 
 //    좋아요
     @GetMapping("like")
-    public int like(SkillLogCommentLikesDTO skillLogCommentLikesDTO) {
-        return skillLogCommentService.like(skillLogCommentLikesDTO);
+    public ResponseEntity<Integer> like(SkillLogCommentLikesDTO skillLogCommentLikesDTO) {
+        Long memberId = getLoginMemberId();
+        if (memberId == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        skillLogCommentLikesDTO.setMemberId(memberId);
+        return ResponseEntity.ok(skillLogCommentService.like(skillLogCommentLikesDTO));
     }
 }

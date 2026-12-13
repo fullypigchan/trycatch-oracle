@@ -94,7 +94,7 @@
                                 </tr>
 
                                 <!-- data 있을 경우 -->
-                                <tr th:each="p : ${participantWithPaging.list}" th:id="'participant-' + ${p.id}" th:data-id="${p.id}">
+                                <tr th:each="p : ${participantWithPaging.list}" th:id="'participant-' + ${p.applyId}" th:data-id="${p.applyId}">
                                     <td class="profile-img">
                                         <div class="tdInner">
                                             <a class="photoItem linkProfile devLinkProfile" href="">

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
@@ -34,6 +35,11 @@ public class ApplyDAO {
 //    상태별 지원자 수
     public Map<String, Long> countStatusByProgramId(Long programId) {
         return applyMapper.selectStatusCountByProgramId(programId);
+    }
+
+//    단건 조회
+    public Optional<ApplyDTO> findById(Long id) {
+        return Optional.ofNullable(applyMapper.selectById(id));
     }
 
 //    상태 변경

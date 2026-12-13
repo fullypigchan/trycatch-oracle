@@ -163,6 +163,13 @@ public class SkillLogCommentService {
         return skillLogNestedCommentWithPagingDTO;
     }
 
+    /** 댓글 작성자 본인인지 확인 */
+    @Transactional(readOnly = true)
+    public boolean isOwner(Long skillLogCommentId, Long memberId) {
+        Long ownerId = skillLogCommentDAO.findMemberIdById(skillLogCommentId);
+        return ownerId != null && ownerId.equals(memberId);
+    }
+
     //    수정
     public void update(SkillLogCommentDTO skillLogCommentDTO, MultipartFile multipartFile){
         String rootPath = "/home/ubuntu/upload/";
@@ -171,6 +178,9 @@ public class SkillLogCommentService {
 
         FileDTO fileDTO = new FileDTO();
         SkillLogCommentFileDTO skillLogCommentFileDTO = new SkillLogCommentFileDTO();
+
+        // 새 파일 저장 전에 이 댓글의 기존 첨부 ID를 잡아 둔다 (삭제 요청 검증용)
+        Long ownedFileId = skillLogCommentFileDAO.findFileIdBySkillLogCommentId(skillLogCommentDTO.getId());
 
         skillLogCommentDAO.setSkillLogComment(skillLogCommentDTO.toVO());
 
@@ -198,7 +208,9 @@ public class SkillLogCommentService {
             }
         }
 
-        if(skillLogCommentDTO.getFileIdToDelete() != null) {
+        // 삭제할 파일은 이 댓글에 붙은 파일일 때만 허용 (다른 댓글 파일 삭제 방지)
+        if(skillLogCommentDTO.getFileIdToDelete() != null
+                && skillLogCommentDTO.getFileIdToDelete().equals(ownedFileId)) {
             Long fileId = skillLogCommentDTO.getFileIdToDelete();
             FileVO fileVO = fileDAO.findById(Long.valueOf(fileId)).orElseThrow(FileNotFoundException::new);
             File file = new File(rootPath + fileVO.getFilePath(), fileVO.getFileName());

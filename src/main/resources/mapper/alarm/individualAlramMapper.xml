@@ -35,9 +35,21 @@
         order by created_datetime desc
     </select>
 
+    <!-- 헤더 알림: qna / experience_apply / skill_log 3종을 한 번에 조회 (인터셉터에서 타입별로 나눔) -->
+    <select id="selectHeaderAlramsByMemberId" resultType="AlramDTO">
+        select id, member_id, notification_type, notification_title,
+               notification_content, notification_is_read,
+               qna_id, experience_program_id, skill_log_id,
+               created_datetime, updated_datetime
+        from tbl_main_notification
+        where member_id = #{memberId}
+          and notification_type in ('qna', 'experience_apply', 'skill_log')
+        order by created_datetime desc
+    </select>
+
     <insert id="insertNotification">
-        insert into tbl_main_notification (member_id, notification_type, notification_title, notification_content, qna_id, skill_log_id)
-        values (#{memberId}, #{notificationType}, #{notificationTitle}, #{notificationContent}, #{qnaId}, #{skillLogId})
+        insert into tbl_main_notification (member_id, notification_type, notification_title, notification_content, qna_id, experience_program_id, skill_log_id)
+        values (#{memberId}, #{notificationType}, #{notificationTitle}, #{notificationContent}, #{qnaId}, #{experienceProgramId}, #{skillLogId})
     </insert>
 
     <update id="updateReadByMemberId">

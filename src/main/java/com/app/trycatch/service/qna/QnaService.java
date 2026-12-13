@@ -14,7 +14,9 @@ import com.app.trycatch.repository.qna.QnaDAO;
 import com.app.trycatch.repository.qna.QnaFileDAO;
 import com.app.trycatch.service.point.PointService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -69,6 +71,7 @@ public class QnaService {
         }
     }
 
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public QnaWithPagingDTO list(int page, int sort, String keyword) {
         QnaWithPagingDTO result = new QnaWithPagingDTO();
         int total = qnaDAO.findTotal(keyword);
@@ -163,10 +166,15 @@ public class QnaService {
         }
     }
 
+    // 캐시가 트랜잭션 바깥에서 동작 → 히트 시 DB 왕복 0회 (config/CacheConfig)
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    @Cacheable(cacheNames = "qnaSideTopByViewCount")
     public List<QnaDTO> getTopByViewCount(int limit) {
         return qnaDAO.findTopByViewCount(limit);
     }
 
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    @Cacheable(cacheNames = "qnaSideLatest")
     public List<QnaDTO> getLatest(int limit) {
         return qnaDAO.findLatest(limit);
     }

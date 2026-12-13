@@ -24,6 +24,10 @@ public class IndividualAlramDAO {
         return individualAlramMapper.selectSkillLogAlramsByMemberId(memberId);
     }
 
+    public List<AlramDTO> findHeaderAlramsByMemberId(Long memberId) {
+        return individualAlramMapper.selectHeaderAlramsByMemberId(memberId);
+    }
+
     public void save(AlramDTO alramDTO) {
         individualAlramMapper.insertNotification(alramDTO);
     }

@@ -1,10 +1,12 @@
-create view view_participant as
+-- 참여자 = tbl_challenger 행이 있는 지원 (기업이 '서류 합격' 처리하면 생성). 'applied' 지원자는 포함하지 않는다.
+-- id = challenger id, apply_id = 지원 id (참여자 액션 API는 apply_id 기준)
+create or replace view view_participant as
 (
-select a.id,
-       a.id as apply_id,
-       COALESCE(c.challenger_status, 'in_progress') as challenger_status,
-       a.created_datetime,
-       COALESCE(c.updated_datetime, a.updated_datetime) as updated_datetime,
+select c.id,
+       c.apply_id,
+       c.challenger_status,
+       c.created_datetime,
+       c.updated_datetime,
        a.experience_program_id,
        a.member_id,
        m.member_name,
@@ -13,11 +15,10 @@ select a.id,
        m.member_profile_file_id,
        im.individual_member_birth,
        im.individual_member_gender
-from tbl_apply a
-LEFT JOIN tbl_challenger c ON a.id = c.apply_id
+from tbl_challenger c
+JOIN tbl_apply a ON c.apply_id = a.id
 JOIN tbl_member m ON a.member_id = m.id
 JOIN tbl_individual_member im ON m.id = im.id
-WHERE a.apply_status NOT IN ('document_fail', 'cancelled')
 );
 
 

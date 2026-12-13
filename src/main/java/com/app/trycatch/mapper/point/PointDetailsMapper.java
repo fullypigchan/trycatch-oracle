@@ -20,6 +20,8 @@ public interface PointDetailsMapper {
 
     int selectEarnCountByPaymentOrderId(String paymentOrderId);
 
+    int selectEarnCountByPaymentReceiptId(String paymentReceiptId);
+
     int updateIndividualMemberPointByDelta(@Param("individualMemberId") Long individualMemberId, @Param("delta") int delta);
 
     Integer selectCurrentPointByIndividualMemberId(Long individualMemberId);

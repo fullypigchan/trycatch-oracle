@@ -304,6 +304,34 @@ if (rejectConfirmBtn) {
         const result = await response.json();
         if (result.success) {
             rejectDoneModal.classList.add("active");
+        } else {
+            alert(result.message || "반려 처리에 실패했습니다.");
+        }
+    });
+}
+
+// ── 서류 합격 버튼 (지원완료 → 참여자 전환) ─────────────────────
+const acceptBtn = document.querySelector(".btn-accept");
+if (acceptBtn) {
+    acceptBtn.addEventListener("click", async () => {
+        const checkedIds = [...checkItems].filter(c => c.checked).map(c => Number(c.value));
+        if (checkedIds.length === 0) {
+            alert("서류 합격 처리할 지원자를 선택해주세요.");
+            return;
+        }
+        if (!confirm(`선택한 ${checkedIds.length}명을 서류 합격 처리하시겠습니까?\n(지원완료 상태인 지원자만 참여자로 전환됩니다)`)) return;
+
+        const response = await fetch("/corporate/applicant/accept", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(checkedIds)
+        });
+        const result = await response.json().catch(() => ({ success: false }));
+        if (result.success) {
+            alert("서류 합격 처리되었습니다. 참여자 관리에서 확인할 수 있어요.");
+            location.reload();
+        } else {
+            alert(result.message || "서류 합격 처리에 실패했습니다.");
         }
     });
 }

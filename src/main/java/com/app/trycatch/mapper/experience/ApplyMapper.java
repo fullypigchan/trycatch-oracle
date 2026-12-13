@@ -30,6 +30,9 @@ public interface ApplyMapper {
 //    상태별 지원자 수
     Map<String, Long> selectStatusCountByProgramId(@Param("programId") Long programId);
 
+//    단건 조회 (소유권 확인용)
+    ApplyDTO selectById(@Param("id") Long id);
+
 //    상태 변경
     void updateStatus(@Param("id") Long id, @Param("applyStatus") String applyStatus);
 }

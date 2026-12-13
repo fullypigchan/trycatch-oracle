@@ -15,6 +15,19 @@
         order by created_datetime desc
     </select>
 
+    <!-- 목록 화면 N+1 제거: 여러 글의 파일을 한 번에 (글 안에서는 기존과 같은 created_datetime desc 순서) -->
+    <select id="selectAllBySkillLogIds">
+        select
+            id, skill_log_id, file_path, file_name, file_original_name,
+            file_size, file_content_type, created_datetime, updated_datetime
+        from view_skill_log_file
+        where skill_log_id in
+        <foreach item="skillLogId" collection="skillLogIds" open="(" separator="," close=")">
+            #{skillLogId}
+        </foreach>
+        order by skill_log_id, created_datetime desc
+    </select>
+
     <delete id="delete">
         delete from tbl_skill_log_file
         where id = #{id}
