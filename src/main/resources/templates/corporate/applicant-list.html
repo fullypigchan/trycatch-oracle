@@ -159,11 +159,11 @@
                                     <button type="button" class="btn-action btn-view-statement">자기소개서 보기</button>
                                 </td>
                                 <td>
-                                    <span th:if="${a.applyStatus.name() == 'APPLIED'}" style="color: #5288FF;">지원완료</span>
-                                    <span th:if="${a.applyStatus.name() == 'DOCUMENT_FAIL'}" style="color: #FF501B;">반려</span>
-                                    <span th:if="${a.applyStatus.name() == 'DOCUMENT_PASS'}">서류합격</span>
-                                    <span th:if="${a.applyStatus.name() == 'ACTIVITY_DONE'}">활동완료</span>
-                                    <span th:if="${a.applyStatus.name() == 'CANCELLED'}">취소</span>
+                                    <span th:if="${a.applyStatus?.name() == 'APPLIED'}" style="color: #5288FF;">지원완료</span>
+                                    <span th:if="${a.applyStatus?.name() == 'DOCUMENT_FAIL'}" style="color: #FF501B;">반려</span>
+                                    <span th:if="${a.applyStatus?.name() == 'DOCUMENT_PASS'}">서류합격</span>
+                                    <span th:if="${a.applyStatus?.name() == 'ACTIVITY_DONE'}">활동완료</span>
+                                    <span th:if="${a.applyStatus?.name() == 'CANCELLED'}">취소</span>
                                 </td>
                                 <td>
                                     <span class="approval-time" th:text="${#strings.substring(a.createdDatetime, 0, 16)}"></span>

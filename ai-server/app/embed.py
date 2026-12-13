@@ -3,7 +3,7 @@ from openai import OpenAI
 
 from .config import EMBED_MODEL
 
-_client = OpenAI(timeout=20.0, max_retries=2)  # OPENAI_API_KEY 환경변수 사용
+_client = OpenAI(timeout=8.0, max_retries=1)  # Spring 읽기 타임아웃 30초 안에 끝나도록  # OPENAI_API_KEY 환경변수 사용
 
 
 def embed(texts: list[str]) -> list[list[float]]:

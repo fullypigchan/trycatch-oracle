@@ -22,13 +22,17 @@ public class ApplyStatusHandler implements TypeHandler<ApplyStatus> {
 
     @Override
     public ApplyStatus getResult(ResultSet rs, String columnName) throws SQLException {
-        switch (rs.getString(columnName)) {
+        String value = rs.getString(columnName);
+        if (value == null) return null;
+        switch (value) {
             case "applied":
                 return ApplyStatus.APPLIED;
             case "document_pass":
                 return ApplyStatus.DOCUMENT_PASS;
             case "document_fail":
                 return ApplyStatus.DOCUMENT_FAIL;
+            case "activity_done":
+                return ApplyStatus.ACTIVITY_DONE;
             case "cancelled":
                 return ApplyStatus.CANCELLED;
         }
@@ -37,13 +41,17 @@ public class ApplyStatusHandler implements TypeHandler<ApplyStatus> {
 
     @Override
     public ApplyStatus getResult(ResultSet rs, int columnIndex) throws SQLException {
-        switch (rs.getString(columnIndex)) {
+        String value = rs.getString(columnIndex);
+        if (value == null) return null;
+        switch (value) {
             case "applied":
                 return ApplyStatus.APPLIED;
             case "document_pass":
                 return ApplyStatus.DOCUMENT_PASS;
             case "document_fail":
                 return ApplyStatus.DOCUMENT_FAIL;
+            case "activity_done":
+                return ApplyStatus.ACTIVITY_DONE;
             case "cancelled":
                 return ApplyStatus.CANCELLED;
         }
@@ -52,13 +60,17 @@ public class ApplyStatusHandler implements TypeHandler<ApplyStatus> {
 
     @Override
     public ApplyStatus getResult(CallableStatement cs, int columnIndex) throws SQLException {
-        switch (cs.getString(columnIndex)) {
+        String value = cs.getString(columnIndex);
+        if (value == null) return null;
+        switch (value) {
             case "applied":
                 return ApplyStatus.APPLIED;
             case "document_pass":
                 return ApplyStatus.DOCUMENT_PASS;
             case "document_fail":
                 return ApplyStatus.DOCUMENT_FAIL;
+            case "activity_done":
+                return ApplyStatus.ACTIVITY_DONE;
             case "cancelled":
                 return ApplyStatus.CANCELLED;
         }

@@ -13,7 +13,7 @@ import anthropic
 from .config import ANTHROPIC_MODEL
 
 log = logging.getLogger("trycatch-ai.llm")
-_client = anthropic.Anthropic(timeout=60.0, max_retries=2)  # ANTHROPIC_API_KEY 환경변수 사용
+_client = anthropic.Anthropic(timeout=22.0, max_retries=1)  # Spring(30초)이 포기한 뒤에도 재시도하며 비용 쓰지 않도록  # ANTHROPIC_API_KEY 환경변수 사용
 
 
 def ask_json(system: str, user: str, schema: dict, effort: str = "medium", max_tokens: int = 4000) -> dict | None:
@@ -39,4 +39,8 @@ def ask_json(system: str, user: str, schema: dict, effort: str = "medium", max_t
     text = next((b.text for b in resp.content if b.type == "text"), None)
     if text is None:
         return None
-    return json.loads(text)
+    try:
+        return json.loads(text)
+    except ValueError:  # 처리 안 하면 500(upstream 503 핸들러 밖) → 호출부 기본 문구로 대체
+        log.warning("invalid JSON from model (request_id=%s)", resp._request_id)
+        return None

@@ -113,6 +113,8 @@ def recommend(member_id: int, k: int = 3, use_cache: bool = True) -> dict:
                 for i in items
             ],
         }
+        if out is None:  # 거절·max_tokens로 만든 대체 결과는 캐시하지 않음(그날 내내 일반 문구로 고정되는 것 방지)
+            return {**result, "cached": False}
         cur.execute(
             """INSERT INTO tbl_ai_recommend_cache (member_id, profile_hash, result_json) VALUES (%s, %s, %s)
                ON DUPLICATE KEY UPDATE profile_hash=VALUES(profile_hash), result_json=VALUES(result_json)""",

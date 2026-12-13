@@ -949,7 +949,7 @@ a {
     top: -11px;
     width: 19px;
     height: 11px;
-    background: url('/static/images/sprite-icon-green.png') no-repeat 0 -145px;
+    background: url('/images/sprite-icon-green.png') no-repeat 0 -145px;
 }
 
 .mbrRegist .mbr_zipcode .notice_msg.success, .mbrRegist .col_2 .notice_msg.success {
@@ -1353,7 +1353,7 @@ a {
     top: 50%;
     width: 24px;
     height: 24px;
-    background: url('/static/images/sprite-icon-green.png') no-repeat center;
+    background: url('/images/sprite-icon-green.png') no-repeat center;
 }
 
 .mbrRegist .mbr_passwd {
@@ -1629,7 +1629,7 @@ a {
     display: block;
     width: 20px;
     height: 20px;
-    background: url('/static/images/sprite-icon-green.png') no-repeat 0 -343px;
+    background: url('/images/sprite-icon-green.png') no-repeat 0 -343px;
 }
 
 .mbrRegist .certificate_num .layer-popup {
@@ -1845,7 +1845,7 @@ a {
     top: 22px;
     width: 18px;
     height: 17px;
-    background: url('/static/images/sprite-icon-green.png') no-repeat 0 -166px;
+    background: url('/images/sprite-icon-green.png') no-repeat 0 -166px;
 }
 
 /* 주소입력 */
@@ -2990,7 +2990,7 @@ a {
     height: 10px;
     margin-left: 5px;
     vertical-align: top;
-    background: url('/static/images/sprite-icon-green.png') no-repeat 0 -84px;
+    background: url('/images/sprite-icon-green.png') no-repeat 0 -84px;
 }
 
 .mbrRegist .certification .col .description {
@@ -3492,7 +3492,7 @@ a {
     display: block;
     width: 20px;
     height: 20px;
-    background: url('/static/images/sprite-icon-green.png') no-repeat 0 -373px;
+    background: url('/images/sprite-icon-green.png') no-repeat 0 -373px;
     margin-right: 5px;
 }
 

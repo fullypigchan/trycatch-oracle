@@ -2,7 +2,7 @@
     font-family: Pretendard;
     font-weight: 400;
     font-display: swap;
-    src: local("Pretendard Regular"), url(/static/font/Pretendard-Regular.subset.woff2) format("woff");
+    src: local("Pretendard Regular"), url(/font/Pretendard-Regular.subset.woff2) format("woff");
 }
 
 body {
@@ -150,7 +150,7 @@ li {
     width: 20px;
     height: 20px;
     margin-right: 4px;
-    background: url(/static/images/icon_arrow_left.png);
+    background: url(/images/icon_arrow_left.png);
 }
 
 .cnt .btns .btn_back span {

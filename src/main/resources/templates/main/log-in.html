@@ -43,7 +43,7 @@
                                     type="hidden"
                                     name="re_url"
                                     id="re_url"
-                                    th:value="${reUrl != null ? reUrl : '/main/main'}"
+                                    th:value="${reUrl}"
                                 />
                                 <input type="hidden" name="idx" value="" />
                                 <input type="hidden" name="Div" value="" />
@@ -214,7 +214,6 @@
                                         <span class="captcha-image"
                                             ><img
                                                 id="imgCaptcha"
-                                                src="/login/captcha.asp"
                                                 width="198"
                                                 height="40"
                                                 alt="그림문자"

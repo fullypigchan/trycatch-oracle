@@ -1273,10 +1273,8 @@ input:focus-visible {
     font-display: swap;
     src:
         local("Pretendard Regular"),
-        url(/content/webfont/pretendard/woff2-subset/Pretendard-Regular.subset.woff2)
-            format("woff2"),
-        url(/content/webfont/pretendard/woff-subset/Pretendard-Regular.subset.woff)
-            format("woff");
+        url(/font/Pretendard-Regular.subset.woff2)
+            format("woff2");
 }
 @font-face {
     font-family: "Pretendard";
@@ -1284,10 +1282,8 @@ input:focus-visible {
     font-display: swap;
     src:
         local("Pretendard SemiBold"),
-        url(/content/webfont/pretendard/woff2-subset/Pretendard-SemiBold.subset.woff2)
-            format("woff2"),
-        url(/content/webfont/pretendard/woff-subset/Pretendard-SemiBold.subset.woff)
-            format("woff");
+        url(/font/Pretendard-SemiBold.subset.woff2)
+            format("woff2");
 }
 @font-face {
     font-family: "Pretendard";
@@ -1295,10 +1291,8 @@ input:focus-visible {
     font-display: swap;
     src:
         local("Pretendard Bold"),
-        url(/content/webfont/pretendard/woff2-subset/Pretendard-Bold.subset.woff2)
-            format("woff2"),
-        url(/content/webfont/pretendard/woff-subset/Pretendard-Bold.subset.woff)
-            format("woff");
+        url(/font/Pretendard-Bold.subset.woff2)
+            format("woff2");
 }
 .skip,
 .blind {

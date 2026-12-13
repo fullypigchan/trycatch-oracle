@@ -2,27 +2,27 @@
     font-family: "Pretendard";
     font-weight: 400;
     font-display: swap;
-    src: url("/static/font/Pretendard-Regular.subset.woff2") format(woff2);
+    src: url("/font/Pretendard-Regular.subset.woff2") format(woff2);
 }
 
 @font-face {
     font-family: "Pretendard";
     font-weight: 600;
     font-display: swap;
-    src: url("/static/font/Pretendard-SemiBold.subset.woff2") format(woff2);
+    src: url("/font/Pretendard-SemiBold.subset.woff2") format(woff2);
 }
 
 @font-face {
     font-family: "Pretendard";
     font-weight: 700;
     font-display: swap;
-    src: url("/static/font/Pretendard-Bold.subset.woff2") format(woff2);
+    src: url("/font/Pretendard-Bold.subset.woff2") format(woff2);
 }
 
 @font-face {
     font-family: 'jds-icon';
-    src: url("/static/css/experience/icons.c8c8e4ab.woff2") format('woff2'),
-         url("/static/css/experience/icons.fc26c557.woff2") format('woff');
+    src: url("/css/experience/icons.c8c8e4ab.woff2") format('woff2'),
+         url("/css/experience/icons.fc26c557.woff2") format('woff');
     font-weight: normal;
     font-style: normal;
 }

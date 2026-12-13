@@ -20,8 +20,12 @@ import java.io.UnsupportedEncodingException;
 public class FileController {
     @ResponseBody
     @GetMapping("/api/files/display")
-    public byte[] display(String filePath, String fileName) throws IOException {
-        return FileCopyUtils.copyToByteArray(new File("/home/ubuntu/upload/" + filePath, fileName));
+    public ResponseEntity<byte[]> display(String filePath, String fileName) throws IOException {
+        // 첨부 파일이 없는 글(빈 파라미터)이나 지워진 파일은 500 대신 404 → img onerror 대체 이미지 표시
+        if (fileName == null || fileName.isBlank()) return ResponseEntity.notFound().build();
+        File file = new File("/home/ubuntu/upload/" + (filePath == null ? "" : filePath), fileName);
+        if (!file.isFile()) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(FileCopyUtils.copyToByteArray(file));
     }
 
     @GetMapping("/file/download")

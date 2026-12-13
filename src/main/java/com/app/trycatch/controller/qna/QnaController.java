@@ -80,7 +80,12 @@ public class QnaController {
     public String detail(Long id, Model model) {
         Object member = session.getAttribute("member");
         Long memberId = extractMemberId(member);
-        model.addAttribute("qna", qnaService.detail(id, memberId));
+        QnaDTO qna = id == null ? null : qnaService.detail(id, memberId);
+        // 삭제됐거나 없는 글이면 템플릿 렌더링 도중 500이 나므로 목록으로
+        if (qna == null) {
+            return "redirect:/qna/list";
+        }
+        model.addAttribute("qna", qna);
         model.addAttribute("loginMember", member);
         model.addAttribute("comments", qnaCommentService.list(id));
         model.addAttribute("hasMyComment", memberId != null && qnaCommentService.hasComment(id, memberId));

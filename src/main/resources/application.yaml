@@ -17,6 +17,7 @@ spring:
     hikari:
       maximum-pool-size: 5
       max-lifetime: 240000   # 서버리스 TiDB가 유휴 연결을 끊기 전에 교체
+      connection-init-sql: "SET time_zone = '+09:00'"   # TiDB 세션 기본값이 UTC → NOW()/current_timestamp가 9시간 느리게 저장되던 문제
   servlet:
     multipart:
       enabled: true

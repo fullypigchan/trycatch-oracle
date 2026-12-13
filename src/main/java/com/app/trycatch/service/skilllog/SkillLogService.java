@@ -178,6 +178,12 @@ public class SkillLogService {
         return skillLogWithPagingDTO;
     }
 
+//    작성자 본인 여부
+    public boolean isWriter(Long id, Long memberId) {
+        if (id == null || memberId == null) return false;
+        return skillLogDAO.findById(id).map(skillLog -> memberId.equals(skillLog.getMemberId())).orElse(false);
+    }
+
 //    조회
     public SkillLogDTO detail(Long id, Long memberId) {
         Optional<SkillLogDTO> foundSkillLog = null;
@@ -286,7 +292,7 @@ public class SkillLogService {
 
 //    삭제
     public void delete(Long id) {
-        String rootPath = "C:/file/";
+        String rootPath = "/home/ubuntu/upload/";
 
 //        태그 삭제
         tagDAO.findAllBySkillLogId(id).forEach((tagVO) -> {

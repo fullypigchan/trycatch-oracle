@@ -387,6 +387,8 @@
 <!--                                                공고-->
                                                 <div class="attach-wrap" th:if="*{experienceProgramId != null}">
                                                     <div class="attach-wrap attach-experience-program" th:data-gno="*{experienceProgramId}">
+                                                        <!-- 기존 첨부 공고 유지용: 없으면 수정 시 experience_program_id가 null로 덮어써짐 -->
+                                                        <input type="hidden" name="experienceProgramId" th:value="*{experienceProgramId}"/>
                                                         <a th:href="@{/experience/program/{id}(id=*{experienceProgramId})}" target="_blank" class="attach-box">
                                                             <span class="thumb-img-area">
                                                                 <img th:src="@{/api/files/display(filePath=*{experienceProgramFilePath}, fileName=*{experienceProgramFileName})}"

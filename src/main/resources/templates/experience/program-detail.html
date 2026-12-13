@@ -38,7 +38,7 @@
 <header th:replace="~{qna/header.html::header}"></header>
 
 <div class="pd-wrap">
-    <a href="/qna/list" class="pd-back">&larr; 목록으로</a>
+    <a href="/experience/list" class="pd-back">&larr; 목록으로</a>
 
     <div class="pd-company" th:text="${program.corpCompanyName}">회사명</div>
     <h1 class="pd-title" th:text="${program.experienceProgramTitle}">프로그램 제목</h1>
@@ -88,7 +88,9 @@
 
     <div class="pd-apply-wrap">
         <button class="pd-apply-btn" id="applyBtn"
-                th:attr="data-id=${program.id}">지원하기</button>
+                th:attr="data-id=${program.id}"
+                th:disabled="${program.experienceProgramStatus == null or program.experienceProgramStatus.name() != 'RECRUITING'}"
+                th:text="${program.experienceProgramStatus != null and program.experienceProgramStatus.name() == 'RECRUITING'} ? '지원하기' : '모집이 마감되었습니다'">지원하기</button>
         <div class="pd-msg" id="applyMsg"></div>
     </div>
 </div>

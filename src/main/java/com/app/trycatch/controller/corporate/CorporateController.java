@@ -73,6 +73,15 @@ public class CorporateController {
         return getMemberId();
     }
 
+    /** 다른 기업의 프로그램이거나 없는 프로그램이면 true (지원자·참여자 개인정보 보호) */
+    private boolean notMyProgram(Long programId) {
+        try {
+            return !getCorpId().equals(corporateService.getProgramDetail(programId).getCorpId());
+        } catch (IllegalArgumentException e) {
+            return true;
+        }
+    }
+
     // ── 홈 대시보드 ────────────────────────────────────────────────────
 
     @GetMapping("/home")
@@ -228,9 +237,9 @@ public class CorporateController {
     public String programUpdateForm(@RequestParam Long id, Model model) {
         if (notLoggedIn()) return LOGIN_REDIRECT;
         if (notCorpMember()) return MAIN_REDIRECT;
+        if (notMyProgram(id)) return "redirect:/corporate/program-management";
         Long corpId = getCorpId();
         ExperienceProgramDTO program = corporateService.getProgramDetail(id);
-        if (!program.getCorpId().equals(corpId)) return MAIN_REDIRECT;
         model.addAttribute("program", program);
         model.addAttribute("programAddress", corporateService.getProgramAddress(id));
         model.addAttribute("corpInfo", corporateService.getCorpInfo(corpId));
@@ -243,6 +252,8 @@ public class CorporateController {
                                     @RequestParam(value = "programFiles", required = false) List<MultipartFile> files,
                                     @RequestParam(value = "deleteFileIds", required = false) String deleteFileIds) {
         if (notCorpMember()) return MAIN_REDIRECT;
+        // UPDATE가 id로만 조건을 걸므로 다른 기업 프로그램을 덮어쓰지 못하게 소유 확인
+        if (dto.getId() == null || notMyProgram(dto.getId())) return "redirect:/corporate/program-management";
         Long corpId = getCorpId();
         dto.setCorpId(corpId);
         log.info("프로그램 수정 DTO: {}", dto);
@@ -286,7 +297,7 @@ public class CorporateController {
             Model model) {
         if (notLoggedIn()) return LOGIN_REDIRECT;
         if (notCorpMember()) return MAIN_REDIRECT;
-        if (programId == null) return "redirect:/corporate/program-management";
+        if (programId == null || notMyProgram(programId)) return "redirect:/corporate/program-management";
         Long corpId = getCorpId();
         model.addAttribute("participantWithPaging",
                 corporateService.getParticipants(programId, corpId, status, page));
@@ -310,7 +321,7 @@ public class CorporateController {
             Model model) {
         if (notLoggedIn()) return LOGIN_REDIRECT;
         if (notCorpMember()) return MAIN_REDIRECT;
-        if (programId == null) return "redirect:/corporate/program-management";
+        if (programId == null || notMyProgram(programId)) return "redirect:/corporate/program-management";
         Long corpId = getCorpId();
         model.addAttribute("applicantWithPaging",
                 corporateService.getApplicants(programId, status, keyword, education, gender, page));

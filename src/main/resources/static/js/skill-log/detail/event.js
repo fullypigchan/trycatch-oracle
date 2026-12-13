@@ -63,7 +63,15 @@ reportTextArea.addEventListener("blur", (e) => {
 // 신고 버튼 활성화 및 눌렀을 시 신고창 띄우기
 reportActiveButton.addEventListener("click", (e) => {
     reportButton.classList.toggle("active");
-    reportButton.addEventListener("click", (e) => {
+    reportFirstReasonRadio.forEach((reportFirstReasonRadio) => {
+        if (reportFirstReasonRadio.value === "1") {
+            reportFirstReasonRadio.checked = true;
+        }
+    });
+});
+
+// 더보기 메뉴 항목 클릭 — 메뉴를 열 때마다 리스너가 중복 등록되지 않도록 한 번만 등록
+reportButton.addEventListener("click", (e) => {
         if(e.target.classList.contains("report")) {
             // 신고
             if(memberId) {
@@ -76,16 +84,10 @@ reportActiveButton.addEventListener("click", (e) => {
             if(confirm("삭제된 게시글은 복구할 수 없습니다. 정말로 삭제하시겠습니까?")) {
                 location.href = `/skill-log/delete?id=${skillLogId}`;
             }
-        } else {
+        } else if (e.target.classList.contains("update")) {
             // 수정
             location.href = `/skill-log/update?id=${skillLogId}`;
         }
-    });
-    reportFirstReasonRadio.forEach((reportFirstReasonRadio) => {
-        if (reportFirstReasonRadio.value === "1") {
-            reportFirstReasonRadio.checked = true;
-        }
-    });
 });
 
 // 신고창 닫기

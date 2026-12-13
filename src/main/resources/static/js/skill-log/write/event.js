@@ -438,7 +438,7 @@ textarea.addEventListener("click", (e) => {
                 '#recentRecruit .keyword-search-item input[type=checkbox]:checked',
             );
 
-            checkedItem.checked = false;
+            if (checkedItem) checkedItem.checked = false;
         }
         e.target.closest(".attach-wrap").remove();
     }

@@ -408,19 +408,19 @@
                     </ul>
                     <div class="tplPagination newVer" role="navigation">
                         <p th:if="${qnaWithPaging.criteria.startPage > 1}">
-                            <a th:href="@{/qna/list(page=${qnaWithPaging.criteria.startPage - 1}, sort=${currentSort})}"
+                            <a th:href="@{/qna/list(page=${qnaWithPaging.criteria.startPage - 1}, sort=${currentSort}, keyword=${keyword})}"
                                class="tplBtn btnPgnPrev"><i class="ico"> </i>이전</a>
                         </p>
                         <ul>
                             <li th:each="i : ${#numbers.sequence(qnaWithPaging.criteria.startPage, qnaWithPaging.criteria.endPage)}">
                                 <span th:if="${i == qnaWithPaging.criteria.page}" class="now" th:text="${i}"></span>
                                 <a th:unless="${i == qnaWithPaging.criteria.page}"
-                                   th:href="@{/qna/list(page=${i}, sort=${currentSort})}"
+                                   th:href="@{/qna/list(page=${i}, sort=${currentSort}, keyword=${keyword})}"
                                    th:text="${i}"></a>
                             </li>
                         </ul>
                         <p th:if="${qnaWithPaging.criteria.endPage < qnaWithPaging.criteria.realEnd}">
-                            <a th:href="@{/qna/list(page=${qnaWithPaging.criteria.endPage + 1}, sort=${currentSort})}"
+                            <a th:href="@{/qna/list(page=${qnaWithPaging.criteria.endPage + 1}, sort=${currentSort}, keyword=${keyword})}"
                                class="tplBtn btnPgnNext">다음<i class="ico"> </i></a>
                         </p>
                     </div>

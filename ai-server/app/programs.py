@@ -54,7 +54,8 @@ def to_document(p: dict) -> str:
         f"단계: {p['steps'] or ''} (레벨 {p['level'] or '-'})",
         f"지역: {p['locals'] or ''}",
         f"근무: {p['work_days'] or ''} {p['work_hours'] or ''}",
-        f"기간: {p['start_date']} ~ {p['end_date']}, 마감 {p['deadline']}",
+        # 기업 화면에서 등록한 공고는 start/end_date가 NULL → 'None'이 문서에 들어가지 않게 처리
+        f"기간: {p['start_date'] or '-'} ~ {p['end_date'] or '-'}, 마감 {p['deadline'] or '-'}",
         f"내용: {strip_html(p['description'])[:1500]}",
     ])
 

@@ -9,6 +9,8 @@ services:
       AI_BASE_URL: http://ai:8100
     depends_on: [ai]
     expose: ["10000"]
+    volumes:
+      - uploads:/home/ubuntu/upload   # 업로드 파일(로고·첨부·프로필) — 없으면 재배포 때마다 사라짐
 
   ai:
     build: ./ai-server
@@ -29,3 +31,4 @@ services:
 
 volumes:
   caddy_data:
+  uploads:

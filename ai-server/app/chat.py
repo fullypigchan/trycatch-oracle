@@ -36,7 +36,8 @@ NO_MATCH = "질문과 관련된 모집 중인 체험 공고를 찾지 못했어�
 def _search_text(question: str, history: list[dict]) -> str:
     """후속 질문("그거 마감 언제야?")도 검색되도록 직전 사용자 질문 2개를 붙여 임베딩한다.
     LLM으로 질문을 재작성하는 방법도 있지만, 호출 1회(지연·비용)를 아끼는 단순한 방법을 택함."""
-    prev = [m["content"] for m in history if m["role"] == "user"][-2:]
+    # 이전 질문은 앞 100자만: 긴 history(최대 2000자)가 현재 질문을 덮어 검색이 이전 주제로 쏠리는 것 방지
+    prev = [m["content"][:100] for m in history if m["role"] == "user"][-2:]
     return " / ".join(prev + [question])
 
 

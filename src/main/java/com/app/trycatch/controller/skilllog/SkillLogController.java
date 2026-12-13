@@ -30,6 +30,13 @@ public class SkillLogController {
     private final HttpSession session;
     private final IndividualMemberService individualMemberService;
 
+    private Long getLoginMemberId() {
+        Object member = session.getAttribute("member");
+        if (member instanceof IndividualMemberDTO) return ((IndividualMemberDTO) member).getId();
+        if (member instanceof MemberDTO) return ((MemberDTO) member).getId();
+        return null;
+    }
+
     @GetMapping("write")
     public String goToWrite(Model model){
         Object member = session.getAttribute("member");
@@ -116,6 +123,11 @@ public class SkillLogController {
             return "main/log-in";
         }
 
+        // 작성자 본인만 수정 가능
+        if (!skillLogService.isWriter(id, memberId)) {
+            return "redirect:/skill-log/detail?id=" + id;
+        }
+
         model.addAttribute("skillLog", skillLogService.detail(id, memberId));
         model.addAttribute("aside", skillLogService.aside(memberId));
         return "skill-log/update";
@@ -124,6 +136,9 @@ public class SkillLogController {
     @PostMapping("update")
     public RedirectView update(SkillLogDTO skillLogDTO,
                               @RequestParam("file") ArrayList<MultipartFile> multipartFiles ) {
+        if (!skillLogService.isWriter(skillLogDTO.getId(), getLoginMemberId())) {
+            return new RedirectView("/skill-log/detail?id=" + skillLogDTO.getId());
+        }
         skillLogService.update(skillLogDTO, multipartFiles);
 
         return new RedirectView("/skill-log/detail?id=" + skillLogDTO.getId());
@@ -131,6 +146,10 @@ public class SkillLogController {
 
     @GetMapping("delete")
     public RedirectView delete(Long id) {
+        // 작성자 본인만 삭제 가능 (GET 요청이라 URL만으로 남의 글이 지워지던 문제)
+        if (!skillLogService.isWriter(id, getLoginMemberId())) {
+            return new RedirectView("/skill-log/list");
+        }
         skillLogService.delete(id);
         return new RedirectView("/skill-log/list");
     }

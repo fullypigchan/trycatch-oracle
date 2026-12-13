@@ -377,7 +377,7 @@ public class CorporateService {
         // 새 파일 저장
         if (files != null && !files.isEmpty()) {
             String todayPath = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd"));
-            String rootPath = "C:/file/";
+            String rootPath = "/home/ubuntu/upload/";
             String path = rootPath + todayPath;
 
             for (MultipartFile file : files) {

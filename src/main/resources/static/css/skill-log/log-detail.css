@@ -200,7 +200,7 @@ label {
 .qnaSpM:after {
     content: "";
     display: inline-block;
-    background-image: url(/static/images/sp_qna_recolor.png);
+    background-image: url(/images/sp_qna_recolor.png);
     background-repeat: no-repeat;
     background-position: 0 0;
     vertical-align: middle;
@@ -508,7 +508,7 @@ em {
     display: block;
     width: 30px;
     height: 100%;
-    background: url(/content/images/user/qna/bg_gradation_wh.png?202002070000)
+    background: url(/images/bg_gradation_wh.png?202002070000)
         no-repeat right center;
     background-size: 30px auto;
 }
@@ -748,7 +748,7 @@ em {
     width: 24px;
     height: 20px;
     background-position: -138px -281px;
-    background-image: url(/static/images/sp_qna_recolor.png);
+    background-image: url(/images/sp_qna_recolor.png);
 }
 
 .viewContWrap .reaction-item::after {
@@ -1510,7 +1510,7 @@ input[type="number"] {
     display: block;
     width: 30px;
     height: 100%;
-    background: url("/content/images/user/qna/bg_gradation_wh.png?202002070000")
+    background: url("/images/bg_gradation_wh.png?202002070000")
         no-repeat right center;
     background-size: 30px auto;
 }
@@ -1913,7 +1913,7 @@ input[type="number"] {
 .btnBookmark.on:before {
     width: 15px;
     height: 20px;
-    background-image: url("/static/images/bookmark.png");
+    background-image: url("/images/bookmark.png");
     background-position: 0 0;
 }
 
