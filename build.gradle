@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '3.5.10'
     id 'io.spring.dependency-management' version '1.1.7'
+    id 'jacoco'
 }
 
 group = 'com.app'
@@ -48,4 +49,36 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+// Fast, DB-free unit tests only — no Spring context required.
+// Run with: ./gradlew unitTest
+tasks.register('unitTest', Test) {
+    description = 'Runs only @Tag("unit") tests — no DB, no Spring context.'
+    group = 'verification'
+    useJUnitPlatform {
+        includeTags 'unit'
+    }
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
+    // Always re-run so CI never serves stale results
+    outputs.upToDateWhen { false }
+
+    finalizedBy jacocoUnitTestReport
+}
+
+jacoco {
+    toolVersion = '0.8.12'
+}
+
+tasks.register('jacocoUnitTestReport', JacocoReport) {
+    dependsOn unitTest
+    executionData unitTest
+    sourceSets sourceSets.main
+    reports {
+        xml.required = true
+        html.required = true
+        html.outputLocation = layout.buildDirectory.dir('reports/jacoco/unitTest/html')
+    }
 }

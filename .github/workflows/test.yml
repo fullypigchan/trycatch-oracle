@@ -1,0 +1,76 @@
+name: Unit Tests
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+# Prevent duplicate runs on the same branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── Job 1: Java unit tests (DB-free, @Tag("unit")) ──────────────────────────
+  java-unit-tests:
+    name: Java unit tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: "gradle"
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Run unit tests
+        run: ./gradlew unitTest
+
+      - name: Upload JaCoCo HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-unit-report
+          path: build/reports/jacoco/unitTest/html/
+          retention-days: 7
+
+  # ── Job 2: Python unit tests (DB-free, no LLM) ──────────────────────────────
+  python-unit-tests:
+    name: Python unit tests (ai-server)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ai-server
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: ai-server/requirements.txt
+
+      - name: Install test dependencies
+        # Install only the packages actually imported by our test targets.
+        # openai and anthropic are stubbed in tests/conftest.py — no install needed.
+        run: pip install pytest pymysql
+
+      - name: Run pytest
+        env:
+          # Minimal env vars required by app/config.py at import time
+          INTERNAL_AI_TOKEN: "ci-placeholder-token-long-enough-32ch"
+          TIDB_HOST: "localhost"
+          TIDB_USER: "ci"
+          TIDB_PASSWORD: "ci"
+          ANTHROPIC_API_KEY: "sk-ci-placeholder"
+        run: pytest tests/ -v
