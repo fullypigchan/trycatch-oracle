@@ -6905,6 +6905,17 @@ address, caption, em {
 
 /* ===== 모바일 (≤768px) ===== */
 @media (max-width: 768px) {
+    /* 메타 행 구분선 모바일 간격 축소 */
+    .contents .contents-section .info .item p::after {
+        margin: -2px 6px 0 6px;
+    }
+    /* 첫 번째 항목 앞 구분선 숨김 */
+    .contents .contents-section .info .item p:first-of-type::before {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
     body {
         min-width: 0 !important;
         overflow-x: hidden;

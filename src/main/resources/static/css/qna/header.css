@@ -2388,3 +2388,177 @@ button, input, select {
         display: none; /* Chrome/Safari */
     }
 }
+
+/* ===== 모바일 헤더 3행 레이아웃 + mobile-auth ===== */
+
+/* desktop: mobile-auth-row 숨김 */
+.mobile-auth-row {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    /* headInner: flex-wrap으로 로고·mobile-auth 1행, 검색 2행 */
+    #headerWrap #header .headInner {
+        flex-wrap: wrap !important;
+        align-items: center;
+        padding: 8px 12px 0 !important;
+        min-height: unset !important;
+        gap: 0;
+    }
+
+    /* 로고: 1행 왼쪽 */
+    #headerWrap #header .headInner .jkLogo {
+        order: 1;
+        height: 40px;
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+    }
+    #headerWrap #header .headInner .jkLogo a img {
+        height: 36px;
+        margin-top: 0;
+    }
+
+    /* mobile-auth-row: 1행 오른쪽 (로고와 같은 행) */
+    .mobile-auth-row {
+        display: flex !important;
+        order: 2;
+        flex: 0 0 auto;
+        margin-left: auto;
+        align-items: center;
+    }
+
+    .mobile-auth {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .mobile-auth__btn {
+        font-size: 12px;
+        color: #333;
+        padding: 4px 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        white-space: nowrap;
+        line-height: 1;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .mobile-auth__btn:hover {
+        color: #006e3f;
+        border-color: #006e3f;
+    }
+
+    /* 별 포인트: 초록 pill */
+    .mobile-auth__star {
+        background: #006e3f;
+        border-color: #006e3f;
+        color: #fff !important;
+        padding: 4px 10px;
+        font-weight: 700;
+        letter-spacing: 0;
+    }
+
+    .mobile-auth__star:hover {
+        background: #005730;
+        color: #fff !important;
+    }
+
+    /* 알림 버튼 */
+    .mobile-auth__bell {
+        font-size: 12px;
+        color: #333;
+        padding: 4px 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        text-decoration: none;
+        white-space: nowrap;
+        position: relative;
+    }
+
+    .mobile-alarm-cnt {
+        display: inline-block;
+        background: #e53e3e;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        min-width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        line-height: 16px;
+        text-align: center;
+        padding: 0 3px;
+    }
+
+    /* 사용자 이름 (로그인 상태) */
+    .mobile-auth__name {
+        font-size: 12px;
+        color: #333;
+        font-weight: 600;
+        max-width: 60px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    /* 검색창: 2행 (100% 너비) */
+    #headerWrap #header .headInner .search {
+        order: 10;
+        width: 100% !important;
+        flex: 0 0 100% !important;
+        margin: 8px 0 8px 0 !important;
+        height: 38px;
+    }
+
+    /* headNavBar: 3행 — userNav 숨기고 serviceNav만 표시 */
+    #headerWrap #header .headNavBar .jkNavArea .userNav {
+        display: none !important;
+    }
+
+    /* headNavBar 가로 스크롤 nav 행 */
+    #headerWrap #header .headNavBar {
+        height: auto !important;
+        min-height: 44px;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    #headerWrap #header .headNavBar .navInner {
+        justify-content: flex-start !important;
+        padding: 0 12px;
+    }
+
+    #headerWrap #header .headNavBar .jkNavArea {
+        justify-content: flex-start !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .mobile-auth__btn {
+        font-size: 11px;
+        padding: 3px 6px;
+    }
+    .mobile-auth__name {
+        max-width: 48px;
+        font-size: 11px;
+    }
+    .mobile-auth__bell {
+        font-size: 11px;
+        padding: 3px 6px;
+    }
+}
+
+/* ===== 480px 이하: 검색창 100% 너비 유지 (기존 calc 오버라이드) ===== */
+@media (max-width: 480px) {
+    #headerWrap #header .headInner .search {
+        width: 100% !important;
+        flex: 0 0 100% !important;
+        margin-left: 0 !important;
+    }
+}

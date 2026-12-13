@@ -16,12 +16,37 @@
                     <h1 class="jkLogo">
                         <a th:href="@{/main/main}">
                             <img
-                                height="78"
-                                src="/images/logo.png"
+                                height="48"
+                                src="/images/try-catch-logo.svg"
                                 alt="TRY-CATCH"
                             />
                         </a>
                     </h1>
+
+                    <!-- 모바일 전용 인증 행 (desktop display:none) -->
+                    <div class="mobile-auth-row">
+                        <!-- 비로그인 -->
+                        <div class="mobile-auth mobile-auth--guest" th:unless="${session.member != null}">
+                            <a href="/main/log-in" class="mobile-auth__btn">로그인</a>
+                            <a href="/main/individual-join" class="mobile-auth__btn">회원가입</a>
+                            <a th:href="@{/main/log-in(re_url='/point/point')}" class="mobile-auth__btn mobile-auth__star">★</a>
+                        </div>
+                        <!-- 기업회원 로그인 -->
+                        <div class="mobile-auth mobile-auth--corp" th:if="${session.member != null and session.member.class.name == 'com.app.trycatch.dto.member.CorpMemberDTO'}">
+                            <span class="mobile-auth__name" th:text="${session.member?.memberName}">담당자</span>
+                            <a th:href="@{/corporate/home}" class="mobile-auth__btn">기업</a>
+                            <a href="/main/log-out" class="mobile-auth__btn">로그아웃</a>
+                        </div>
+                        <!-- 개인회원 로그인 -->
+                        <div class="mobile-auth mobile-auth--member" th:if="${session.member != null and session.member.class.name == 'com.app.trycatch.dto.member.IndividualMemberDTO'}">
+                            <a href="/mypage/notification" class="mobile-auth__bell">
+                                알림<span class="mobile-alarm-cnt" th:text="${(qnaAlrams != null ? #lists.size(qnaAlrams) : 0) + (applyAlrams != null ? #lists.size(applyAlrams) : 0) + (skillLogAlrams != null ? #lists.size(skillLogAlrams) : 0)}">0</span>
+                            </a>
+                            <a th:href="@{/mypage/mypage}" class="mobile-auth__name" th:text="${session.member?.memberName}">이름</a>
+                            <a th:href="@{/point/point}" class="mobile-auth__btn mobile-auth__star">★</a>
+                        </div>
+                    </div>
+
                     <!-- // search -->
                     <div class="search" id="searchWrap">
                         <h2 class="skip">검색</h2>

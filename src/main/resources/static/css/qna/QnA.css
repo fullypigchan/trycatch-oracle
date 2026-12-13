@@ -1744,7 +1744,13 @@ h1, h2, h3, h4, h5, h6 {
     height: 12px;
     background: #edeef0;
     vertical-align: -2px;
-}   
+}
+
+/* 첫 번째 항목 앞 구분선 숨김 — 모든 뷰포트에서 적용 */
+.lyListBoard .post-cell-box .cell:first-child:before,
+.lyListBoard .post-cell-box button.cell:first-child:before {
+    display: none;
+}
 
 .lyListBoard .post-util {
     z-index: 5;
@@ -3067,6 +3073,13 @@ h1, h2, h3, h4, h5, h6 {
 .cell.devQstnListLike {
     cursor: default;
     pointer-events: none;
+}
+
+/* ===== 메타 행 구분선 모바일 간격 축소 ===== */
+@media (max-width: 768px) {
+    .lyListBoard .post-cell-box .cell:before {
+        margin: 0 6px;
+    }
 }
 
 /* ===== 모바일 (≤768px) ===== */
