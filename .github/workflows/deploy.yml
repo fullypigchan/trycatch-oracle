@@ -1,5 +1,6 @@
-# master에 push → Oracle 서버에 SSH 접속 → 최신 코드로 docker compose 재빌드·재기동
-# 필요한 레포 시크릿: OCI_HOST(서버 공인 IP), OCI_SSH_KEY(배포용 개인키), DOMAIN(HTTPS 도메인)
+# master에 push → GitHub(ARM 러너)에서 이미지 빌드 → 서버로 전송 → docker compose 재기동
+# 서버는 메모리가 작아(2GB) 직접 빌드하지 않고, 받은 이미지를 실행만 한다.
+# 필요한 레포 시크릿: DEPLOY_HOST(서버 주소), DEPLOY_SSH_KEY(배포 전용 개인키), DOMAIN(HTTPS 도메인)
 # 비밀값(server.vars)은 서버에만 있고 이 워크플로우는 건드리지 않는다.
 name: deploy
 
@@ -15,28 +16,51 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
-    if: ${{ vars.DEPLOY_ENABLED == 'true' }}   # 서버 준비 전에는 실행하지 않음
+    runs-on: ubuntu-24.04-arm   # 서버가 ARM(aarch64)이라 같은 구조의 러너에서 빌드한다
+    timeout-minutes: 30
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DOMAIN: ${{ secrets.DOMAIN }}
     steps:
-      - name: SSH 배포
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.OCI_HOST }}
-          username: ubuntu
-          key: ${{ secrets.OCI_SSH_KEY }}
-          command_timeout: 30m
-          script: |
-            set -e
-            cd ~/trycatch-oracle
-            git fetch --quiet origin master
-            git reset --hard origin/master
-            DOMAIN=${{ secrets.DOMAIN }} docker compose up -d --build --remove-orphans
-            docker image prune -f > /dev/null
-            # 기동 확인: Spring이 응답할 때까지 최대 3분 대기
-            for i in $(seq 1 36); do
-              code=$(docker compose exec -T app curl -s -o /dev/null -w '%{http_code}' http://localhost:10000/main/log-in || true)
-              [ "$code" = "200" ] && echo "app OK" && exit 0
-              sleep 5
-            done
-            docker compose logs --tail=80 app
-            exit 1
+      - uses: actions/checkout@v4
+
+      - name: 이미지 빌드
+        run: |
+          docker build -q -t trycatch-oracle-app .
+          docker build -q -t trycatch-oracle-ai ./ai-server
+          docker save trycatch-oracle-app trycatch-oracle-ai | gzip > /tmp/images.tar.gz
+          ls -lh /tmp/images.tar.gz
+
+      - name: SSH 준비
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: 이미지 전송
+        run: scp -q -i ~/.ssh/deploy /tmp/images.tar.gz "ubuntu@$DEPLOY_HOST:/tmp/trycatch-images.tar.gz"
+
+      - name: 서버 재기동·확인
+        run: |
+          ssh -i ~/.ssh/deploy "ubuntu@$DEPLOY_HOST" "DOMAIN='$DOMAIN' bash -s" <<'EOF'
+          set -e
+          cd ~/trycatch-oracle
+          # compose 파일·Caddy 설정을 최신 코드로 맞춘다 (이미지는 러너에서 만든 것을 쓴다)
+          git fetch --quiet origin master
+          git reset --hard --quiet origin/master
+          gunzip -c /tmp/trycatch-images.tar.gz | docker load
+          rm -f /tmp/trycatch-images.tar.gz
+          export DOMAIN
+          docker compose up -d --no-build --remove-orphans
+          docker image prune -f > /dev/null
+          # 기동 확인: Spring이 응답할 때까지 최대 3분 대기
+          for i in $(seq 1 36); do
+            code=$(docker compose exec -T app curl -s -o /dev/null -w '%{http_code}' http://localhost:10000/main/log-in < /dev/null || true)
+            [ "$code" = "200" ] && echo "app OK" && exit 0
+            sleep 5
+          done
+          docker compose logs --tail=80 app
+          exit 1
+          EOF
