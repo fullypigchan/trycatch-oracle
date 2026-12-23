@@ -56,13 +56,15 @@ def test_extract_returns_none_when_api_fails(monkeypatch):
     assert conditions.extract("질문", []) is None
 
 
-@pytest.mark.parametrize("filtered_hits, expected", [([{"id": 1}], ([{"id": 1}], "all")), ([], ([{"id": 9}], "none"))])
-def test_condition_is_released_when_nothing_matches(monkeypatch, filtered_hits, expected):
+@pytest.mark.parametrize("jobs", [["개발"], ["개발", "디자인"]])
+def test_answers_no_match_without_calling_claude_when_nothing_matches(monkeypatch, jobs):
     monkeypatch.setattr(chat, "embed_one", lambda q: [0.0])
     monkeypatch.setattr(chat, "connect", MagicMock())
-    monkeypatch.setattr(chat.programs, "search", lambda cur, vec, k, cond=None: filtered_hits if cond else [{"id": 9}])
-    cond = {"now": {**EMPTY, "jobs": ["개발"]}, "previous": EMPTY, "title_words": []}
-    assert chat.find_programs("질문", [], cond) == expected
+    monkeypatch.setattr(chat.programs, "search", lambda cur, vec, k, cond=None: [] if cond else [{"id": 9, "distance": 0.1}])
+    monkeypatch.setattr(chat, "ask_json", MagicMock(side_effect=AssertionError("Claude를 부르면 안 된다")))
+    cond = {"now": {**EMPTY, "jobs": jobs}, "previous": EMPTY, "title_words": []}
+    monkeypatch.setattr(chat.conditions, "extract", lambda q, h: cond)
+    assert chat.answer("질문") == {"answer": chat.NO_MATCH, "sources": []}
 
 
 def test_two_jobs_fall_back_to_either_job_and_keep_other_conditions(monkeypatch):

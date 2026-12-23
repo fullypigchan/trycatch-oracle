@@ -68,9 +68,7 @@ def find_programs(question: str, history: list[dict], cond: dict | None, k: int 
                 return hits, "all"
             if len(cond["now"]["jobs"]) > 1:  # 직무가 둘 다 맞는 공고가 없으면 하나라도 맞는 공고를 찾는다
                 hits = programs.search(cur, vec, k=k, cond={**cond, "now": {**cond["now"], "any_job": True}})
-                if hits:
-                    return hits, "any_job"
-            cond = None  # 조건에 맞는 공고가 없으면 조건을 풀고 비슷한 공고를 찾는다
+            return hits, "any_job"  # 그래도 없으면 빈 목록: 조건을 풀어 다른 공고를 권하지 않고 없다고 답한다
         return programs.search(cur, vec, k=k, cond=cond), "none"
 
 
