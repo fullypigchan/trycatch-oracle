@@ -40,7 +40,8 @@ def run(k: int = 6):
     n_rel = sum(1 for _, g in CASES if g)
     ctx = connect(); conn = ctx.__enter__(); cur = conn.cursor()  # ctx 참조 유지(GC 시 연결 닫힘 방지)
     for (q, gold), v in zip(CASES, vecs):
-        res = programs.search(cur, v, k=k)
+        # 정답 공고가 마감돼도 검색 품질을 잴 수 있게 상태·마감일 조건을 뺀다(서비스는 모집중만 검색)
+        res = programs.search(cur, v, k=k, only_recruiting=False)
         ids = [r["id"] for r in res]
         top = res[0]["distance"] if res else None
         if gold:
