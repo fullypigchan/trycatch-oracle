@@ -61,11 +61,12 @@ def test_answer_returns_no_match_when_gate_distance_exceeded(monkeypatch):
     """When top-1 distance > RAG_GATE_DISTANCE, answer returns NO_MATCH without calling LLM."""
     # Stub embed_one to return a dummy vector
     monkeypatch.setattr("app.chat.embed_one", lambda q: [0.0] * 3)
+    monkeypatch.setattr("app.chat.conditions.extract", lambda q, h: None)
 
     # Stub programs.search to return a hit whose distance exceeds the gate
     high_distance_hit = {"id": 1, "distance": 999.0, "title": "X", "company": "Y", "content": "Z"}
     monkeypatch.setattr("app.chat.programs", MagicMock(
-        search=lambda cur, vec, k: [high_distance_hit],
+        search=lambda cur, vec, k, cond=None: [high_distance_hit],
         escape=lambda s: s,
         as_xml=lambda rows: "",
     ))
@@ -88,8 +89,9 @@ def test_answer_returns_no_match_when_gate_distance_exceeded(monkeypatch):
 def test_answer_returns_no_match_when_no_hits(monkeypatch):
     """When vector search returns empty results, answer returns NO_MATCH."""
     monkeypatch.setattr("app.chat.embed_one", lambda q: [0.0] * 3)
+    monkeypatch.setattr("app.chat.conditions.extract", lambda q, h: None)
     monkeypatch.setattr("app.chat.programs", MagicMock(
-        search=lambda cur, vec, k: [],
+        search=lambda cur, vec, k, cond=None: [],
     ))
 
     mock_conn = MagicMock()

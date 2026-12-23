@@ -26,4 +26,5 @@ sys.modules.setdefault("openai", openai_stub)
 # anthropic — used by app/llm.py
 anthropic_stub = ModuleType("anthropic")
 anthropic_stub.Anthropic = MagicMock  # type: ignore[attr-defined]
+anthropic_stub.APIError = type("APIError", (Exception,), {})  # type: ignore[attr-defined]
 sys.modules.setdefault("anthropic", anthropic_stub)

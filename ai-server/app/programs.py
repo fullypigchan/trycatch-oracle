@@ -99,26 +99,71 @@ def catalog_version(cur) -> str:
     return f"{r['n']}|{r['t']}|{date.today()}"
 
 
+def _filter_sql(f: dict) -> tuple[str, list]:
+    """조건 하나를 WHERE 절로. 지역·단계는 하나라도 맞으면, 직무는 모두 맞아야 통과한다(any_job이면 직무도 하나라도 맞으면)."""
+    parts: list[str] = []
+    params: list = []
+
+    def category(kind: str, names: list[str]) -> None:
+        parts.append(f"""EXISTS (SELECT 1 FROM tbl_experience_program_{kind}_category_rel r
+                          JOIN tbl_experience_program_{kind}_category x ON x.id = r.experience_program_{kind}_category_id
+                         WHERE r.experience_program_id = p.id
+                           AND x.experience_program_category_name IN ({','.join(['%s'] * len(names))}))""")
+        params.extend(names)
+
+    if f["regions"]:
+        category("local", f["regions"])
+    if f["steps"]:
+        category("step", f["steps"])
+    if f.get("any_job"):
+        category("job", f["jobs"])
+    else:
+        for job in f["jobs"]:
+            category("job", [job])
+    if f["deadline_after"]:
+        parts.append("p.experience_program_deadline > %s")
+        params.append(f["deadline_after"])
+    return " AND ".join(parts), params
+
+
 def search(cur, query_vec: list[float], k: int = 5, only_recruiting: bool = True,
-           exclude_ids: list[int] | None = None) -> list[dict]:
-    """코사인 거리 오름차순 top-k. 데이터가 수십~수백 건이라 인덱스 없이 전체 스캔."""
+           exclude_ids: list[int] | None = None, cond: dict | None = None) -> list[dict]:
+    """코사인 거리 오름차순 top-k. cond가 있으면 SQL로 먼저 거르고, 공고 이름·앞 질문 조건이 맞는 공고를 앞에 둔다. 데이터가 수십~수백 건이라 인덱스 없이 전체 스캔."""
     where = ["1=1"]
-    params: list = [to_vec(query_vec)]
+    params: list = []
     if only_recruiting:
         where.append("p.experience_program_status = 'recruiting' AND p.experience_program_deadline >= CURDATE()")
     if exclude_ids:
         where.append(f"e.experience_program_id NOT IN ({','.join(['%s'] * len(exclude_ids))})")
         params += exclude_ids
-    params.append(k)
+    ranks, rank_params = [], []  # 앞에 둘 공고를 고르는 기준(1이면 맞음)
+    if cond:
+        now_sql, now_params = _filter_sql(cond["now"])
+        if now_sql:
+            where.append(now_sql)
+            params += now_params
+        if cond["title_words"]:
+            ranks.append("(" + " OR ".join(["LOCATE(LOWER(%s), LOWER(p.experience_program_title)) > 0"]
+                                           * len(cond["title_words"])) + ")")
+            rank_params += cond["title_words"]
+        prev_sql, prev_params = _filter_sql(cond["previous"])
+        if prev_sql:
+            ranks.append(f"({prev_sql})")
+            rank_params += prev_params
+    # TiDB는 ORDER BY 안의 하위 조회에서 p.id를 찾지 못해, SELECT에서 계산한 뒤 이름으로 정렬한다
+    rank_cols = "".join(f",\n               {r} AS rank_{i}" for i, r in enumerate(ranks))
+    order = [f"rank_{i} DESC" for i in range(len(ranks))]
+    params = [to_vec(query_vec)] + rank_params + params + [k]
     sql = f"""
         SELECT e.experience_program_id AS id, p.experience_program_title AS title,
                c.corp_company_name AS company, p.experience_program_deadline AS deadline,
-               e.content, VEC_COSINE_DISTANCE(e.embedding, %s) AS distance
+               e.content, VEC_COSINE_DISTANCE(e.embedding, %s) AS distance,
+               COUNT(*) OVER () AS total{rank_cols}
           FROM tbl_ai_program_embedding e
           JOIN tbl_experience_program p ON p.id = e.experience_program_id
           JOIN tbl_corp c ON c.id = p.corp_id
          WHERE {' AND '.join(where)}
-         ORDER BY distance
+         ORDER BY {', '.join(order + ['distance'])}
          LIMIT %s"""
     cur.execute(sql, params)
     return cur.fetchall()

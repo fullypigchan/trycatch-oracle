@@ -28,7 +28,7 @@ Browser ─▶ Spring Boot :10000 ──SQL(TLS)──▶ TiDB Cloud (MySQL 호�
 | 기능 | 화면 | 동작 |
 | --- | --- | --- |
 | 맞춤 공고 추천 | 마이페이지 "딱! 맞는 원픽 공고" | 지원·스크랩·최근 본 공고·기술블로그 태그로 프로필 임베딩 → 모집중 공고 벡터 검색 → Claude가 후보 안에서만 3개 선택 + 추천 이유. 결과 캐시, 실패 시 기존 인기 공고 |
-| 체험 공고 상담봇 | 우하단 챗봇 | 질문 임베딩 → TiDB 벡터 검색 → 검색된 공고만 근거로 Claude 답변 + 출처 공고 링크. 후속 질문 지원, 세션당 시간당 20회 제한 |
+| 체험 공고 상담봇 | 우하단 챗봇 | 질문에서 지역·직무·단계·마감일 추출(빠른 모델) → SQL로 거르기 → TiDB 벡터 검색 → 검색된 공고만 근거로 Claude 답변 + 출처 공고 링크. 후속 질문 지원, 세션당 시간당 20회 제한 |
 | 색인 갱신 | 기업 공고 등록/수정 | Spring이 비동기로 AI 서버에 재색인 요청 (내용 해시가 바뀐 공고만 임베딩) |
 
 - 관련 코드: `service/ai/AiClient`, `controller/ai/AiApiController`, `static/js/skill-log/chat-bot.js`, `static/js/mypage/main/ai-onepick.js`
@@ -45,7 +45,7 @@ DB 없이 도는 단위 테스트를 push마다 GitHub Actions에서 실행합�
 | `CorporateService` | 다른 기업의 지원자를 합격·불합격 처리할 수 없음, 합격 시 상태 전이 | 5 |
 | `SkillLogService` | 작성자만 수정·삭제 가능 | 5 |
 | 체험 지원 | 없는 공고·마감 공고·중복 지원 거절 | 4 |
-| ai-server (pytest) | HTML 정리·프롬프트 인젝션 방어용 이스케이프, RAG 검색 결과 필터 | 19 |
+| ai-server (pytest) | HTML 정리·프롬프트 인젝션 방어용 이스케이프, RAG 검색 조건·결과 필터 | 33 |
 
 ```bash
 ./gradlew unitTest          # Java 단위 테스트 + JaCoCo 리포트(build/reports/jacoco/unitTest/html)
